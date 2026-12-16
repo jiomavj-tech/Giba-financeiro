@@ -1,4 +1,12 @@
-GIBA Financeiro PWA — VERSÃO 9.2
+GIBA Financeiro PWA — VERSÃO 10
+
+NOVO NA 10
+- Teto do MEI por ano, pela LC 238/2026: R$ 81 mil até 2026, R$ 110 mil em 2027 e R$ 140 mil a partir de 2028. O teto proporcional do ano de abertura usa o valor mensal da lei (R$ 6.750 / R$ 9.166,67 / R$ 11.666,67). Se você trocar o teto de um ano, a troca vale só para aquele ano. A lei condiciona o aumento ao orçamento: confirme com o contador.
+- Dados guardados no IndexedDB do navegador: acabou o limite de cerca de 5 MB (perto de 13 a 15 mil lançamentos). Na primeira abertura da v10 o app copia sozinho os dados que já existem.
+- Se o aparelho não conseguir salvar, aparece uma faixa vermelha e um alerta pedindo backup. Antes o aviso era um texto discreto.
+- Restaurar backup guarda uma cópia de como estava. Aparece o botão "Voltar como estava" para desfazer.
+- Backup com senha (opcional, AES-256). Sem a senha o arquivo não abre: anote a senha. No celular, o botão "Enviar" abre o menu de compartilhar (Drive, e-mail) quando o aparelho permite.
+- Backups antigos (v8, v9) continuam restaurando normalmente. Backup COM senha só abre na v10 ou mais nova.
 
 NOVO NA 9.2
 - Contam como conferidas automaticamente SÓ as saídas definidas pelo tipo de operação do banco: pagamento de fatura de cartão, parcela de empréstimo, juros/IOF/tarifas, aplicação/previdência e devolução de Pix.
