@@ -15,3 +15,5 @@ A CI não publica. Antes de atualizar o app utilizado no aparelho, faça e confi
 - `python tests/storage.py`: fila IndexedDB imutável, indicação de gravação, falha simulada, migração e proteção contra banco principal ausente. A CI reproduz em perfil fictício os defeitos da 10.4. Não simula uso simultâneo entre abas; mantenha uma aba.
 
 - `python tests/payments.py`: baixa e exclusão com comprovante, falha e retry, recuperação de interrupção antes/depois da confirmação. CI reproduz defeitos da 10.6.
+
+- `python tests/backup-photos.py`: vínculo legado, backup parcial, restauração de 301 fotos sintéticas, aviso e desfazer; CI reproduz defeitos da V10.7.
