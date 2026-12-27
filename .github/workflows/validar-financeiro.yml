@@ -1,7 +1,7 @@
 name: Validar GIBA Financeiro
 on:
   push:
-    branches: ['revisao-financeiro-v10-2']
+    branches: ['revisao-financeiro-v10-3']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Aplicar candidato somente na branch
         run: |
-          if git apply --check tests/v10-2.patch; then git apply tests/v10-2.patch; else git apply --reverse --check tests/v10-2.patch; fi
+          if git apply --check tests/v10-3.patch; then git apply tests/v10-3.patch; else git apply --reverse --check tests/v10-3.patch; fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -25,11 +25,12 @@ jobs:
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python tests/browser.py
       - run: python tests/restaurar.py
+      - run: python tests/mei-anos.py
       - name: Gravar candidato validado na branch de revisão
-        if: github.event_name == 'push' && github.ref == 'refs/heads/revisao-financeiro-v10-2'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/revisao-financeiro-v10-3'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add index.html sw.js LEIA-ME.txt
-          git diff --cached --quiet || git commit -m 'Gerar v10.2 validada (restauracao e comprovantes)'
-          git push origin HEAD:revisao-financeiro-v10-2
+          git diff --cached --quiet || git commit -m 'Gerar v10.3 validada (conferencia anual MEI)'
+          git push origin HEAD:revisao-financeiro-v10-3

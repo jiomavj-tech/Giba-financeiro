@@ -1,0 +1,83 @@
+diff --git a/LEIA-ME.txt b/LEIA-ME.txt
+index 4b4d31e..7fa1d57 100644
+--- a/LEIA-ME.txt
++++ b/LEIA-ME.txt
+@@ -1,4 +1,8 @@
+-GIBA Financeiro PWA — VERSÃO 10.2
++GIBA Financeiro PWA — VERSÃO 10.3
++
++NOVO NA 10.3
++- A informação de empregado e as observações documentais são separadas por ano de referência. Os campos legados são mantidos no último ano selecionado; revise-os. Outros anos começam sem confirmação.
++- Fontes oficiais da LC 238/2026: https://legis.senado.gov.br/norma/44276013/publicacao/44280206 (arts. 2º e 10: R$ 110 mil em 2027, R$ 140 mil a partir de 1º/01/2028; art. 3º: condição orçamentária); https://www.gov.br/memp/pt-br/assuntos/noticias/meis-e-pequenos-negocios-devem-ficar-atentos-aos-prazos-de-janeiro. Referências auxiliares, não declaração fiscal.
+ 
+ NOVO NA 10.2
+ - Restauração pede confirmação explícita para arquivos sem extrato, evita misturar dados antigos e aguarda a gravação permanente antes de anunciar sucesso.
+diff --git a/index.html b/index.html
+index 8ed0eca..4e94fbe 100644
+--- a/index.html
++++ b/index.html
+@@ -181,7 +181,7 @@
+  <h3 style="margin-top:16px">Conferência de cada mês</h3><p>Marque apenas após conferir vendas, Pix, dinheiro e notas. A informação fica salva no dispositivo.</p><div class="mei-checklist" id="meiReviewMonths"></div><div class="mei-note" id="meiReadyStatus"></div>
+  </div>
+  </div>
+- <div class="mei-sources">Fontes oficiais (consulta necessária antes de declarar): <a href="https://www.gov.br/memp/pt-br/teto-do-mei" target="_blank" rel="noopener noreferrer">Teto MEI</a> · <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/servicos-para-mei/relatorio-mensal/relatorio-mensal-de-receitas-brutas" target="_blank" rel="noopener noreferrer">Relatório mensal</a> · <a href="https://www.gov.br/pt-br/servicos/declarar-receita-bruta-anual-para-o-mei" target="_blank" rel="noopener noreferrer">Enviar DASN-SIMEI</a>. Atualização das regras consultada em outubro/2026. Relatório mensal até o dia 20 do mês seguinte; DASN anual até 31 de maio do ano seguinte (salvo mudanças oficiais).</div>
++ <div class="mei-sources">Fontes oficiais (consulta necessária antes de declarar): <a href="https://legis.senado.gov.br/norma/44276013/publicacao/44280206" target="_blank" rel="noopener noreferrer">LC 238/2026 (arts. 1º–3º e 10)</a> · <a href="https://www.gov.br/memp/pt-br/assuntos/noticias/meis-e-pequenos-negocios-devem-ficar-atentos-aos-prazos-de-janeiro" target="_blank" rel="noopener noreferrer">Orientação MEMP</a> · <a href="https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/servicos-para-mei/relatorio-mensal/relatorio-mensal-de-receitas-brutas" target="_blank" rel="noopener noreferrer">Relatório mensal</a> · <a href="https://www.gov.br/pt-br/servicos/declarar-receita-bruta-anual-para-o-mei" target="_blank" rel="noopener noreferrer">Enviar DASN-SIMEI</a>. Atualização das regras consultada em outubro/2026. Relatório mensal até o dia 20 do mês seguinte; DASN anual até 31 de maio do ano seguinte (salvo mudanças oficiais).</div>
+ </section>
+ 
+ <section class="card class-center" id="centralClassificacao" aria-label="Central de classificação de movimentações">
+@@ -220,7 +220,7 @@
+ <section class="card section"><div class="sec-head"><div><h2>Visão das dívidas (total)</h2><p>Despesas ainda não atribuídas a uma conta não foram presumidas como PJ ou PF.</p></div></div><div class="legend"><span><i style="background:#19aa8d"></i>Pago</span><span><i style="background:#e19e63"></i>Em aberto</span></div><div class="meter" role="img" id="meter" aria-label="Proporção de valores pagos e em aberto"><div class="paid" id="paidBar" style="width:0%"></div><div class="open" id="openBar" style="width:100%"></div></div><div class="row-pair"><span>Boletos e notas</span><b id="catBoletos">—</b></div><div class="row-pair"><span>Cartões (faturas integrais)</span><b id="catCartoes">—</b></div><div class="row-pair"><span>Empréstimos</span><b id="catLoans">—</b></div><div class="row-pair"><span>Outras contas</span><b id="catOther">—</b></div><div class="row-pair"><span>Compromissos futuros cadastrados</span><b id="remainingFuture">—</b></div><div class="row-pair"><span>Datas ou valores estimados</span><b id="uncertain">—</b></div><div class="sec-head" style="margin-top:23px;margin-bottom:5px"><div><h2 style="font-size:16px">Próximos 6 meses</h2><p>Toque no mês para abrir os detalhes.</p></div></div><div class="period-list" id="periodList"></div></section></div>
+ <section class="card list-card"><div class="list-head"><div><h2>Contas e vencimentos</h2><p style="margin:4px 0 0;color:#7a8c9f;font-size:12px">Use “Editar” para atribuir cada dívida à conta pessoal ou empresarial. O filtro altera a lista, não a meta consolidada.</p></div><div class="filters"><select id="debtAccount" aria-label="Filtrar obrigações por conta"><option value="all">Todas as contas</option><option value="pj">Somente empresa</option><option value="pf">Somente pessoal</option><option value="unassigned">Conta a definir</option></select><button class="filter on" data-filter="all">Todos</button><button class="filter" data-filter="pending">Em aberto</button><button class="filter" data-filter="paid">Pagos</button><select id="category" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option><option>Boleto</option><option>Nota fiscal</option><option>Cartão</option><option>Empréstimo</option><option>Outros</option></select></div></div><div class="table-scroll"><table><thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th>Conta</th><th>Situação</th><th style="text-align:right">Valor</th><th style="text-align:right">Ações</th></tr></thead><tbody id="debts"></tbody></table></div><div class="bottom"><span id="tableSummary">—</span><span>As faturas incluem as compras detalhadas nas capturas. Não lance compras internas novamente.</span></div></section>
+ 
+-<footer class="footer">GIBA Soluções · Painel financeiro offline v10.2 · <b>Os dados ficam neste dispositivo/navegador.</b> Exporte um backup periodicamente. Agenda Google não sincronizada automaticamente.</footer></main>
++<footer class="footer">GIBA Soluções · Painel financeiro offline v10.3 · <b>Os dados ficam neste dispositivo/navegador.</b> Exporte um backup periodicamente. Agenda Google não sincronizada automaticamente.</footer></main>
+ <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><form class="panel" id="debtForm"><h2 id="modalTitle">Nova conta</h2><p>Cadastre uma obrigação ou edite um lançamento já existente.</p><div class="modal-grid"><label class="field wide">Descrição<input id="fName" required maxlength="160" placeholder="Ex.: Compra de materiais"></label><label class="field">Valor (R$)<input id="fAmount" type="number" step="0.01" min="0.01" required inputmode="decimal"></label><label class="field">Conta responsável<select id="fAccount"><option value="unassigned">A definir</option><option value="pj">Empresa</option><option value="pf">Pessoal</option></select></label><label class="field">Categoria<select id="fCategory"><option>Boleto</option><option>Nota fiscal</option><option>Cartão</option><option>Empréstimo</option><option>Outros</option></select></label><label class="field">Data do vencimento<input id="fDate" type="date"></label><label class="field">Mês de referência<input id="fMonth" type="month" required></label><label class="field">Situação<select id="fStatus"><option value="pending">Em aberto</option><option value="paid">Pago</option></select></label><label class="field">Tipo de data<select id="fConfidence"><option value="confirmed">Confirmada</option><option value="estimate">Estimada / confirmar</option></select></label><label class="field wide">Observações<textarea id="fNote" rows="3" placeholder="Número do documento, detalhes, etc."></textarea></label></div><div class="modal-buttons"><button type="button" class="btn danger" id="deleteRecord" hidden>Excluir</button><span style="flex:1"></span><button type="button" class="btn light" id="cancel">Cancelar</button><button type="submit" class="btn primary">Salvar conta</button></div></form></div>
+ <div class="modal overdue-modal" id="overdueModal" role="dialog" aria-modal="true" aria-labelledby="overdueTitle" aria-describedby="overdueIntro">
+  <div class="panel"><h2 id="overdueTitle">⚠ Pagamentos vencidos em aberto</h2><p id="overdueIntro">Atenção: há contas com vencimento anterior a hoje ainda sem baixa no painel. Confirme o pagamento ou anexe uma foto.</p>
+@@ -814,11 +814,19 @@ const meiNormalize=()=>{
+  /* V10: teto guardado por ano. Valor antigo (um só para todos os anos) vale só para o ano em que foi digitado. */
+  if(!m.limits||typeof m.limits!=='object'||Array.isArray(m.limits)){m.limits={};if(m.limit!==81000)m.limits[m.year]=m.limit;}
+  m.opening=typeof m.opening==='string'?m.opening:'';
+- m.employee=['no','yes','unknown'].includes(m.employee)?m.employee:'unknown';
++ /* V10.3: confirmação de empregado e notas são por exercício. O valor legado
++    permanece apenas no ano anteriormente selecionado, sem inferir outros anos. */
++ if(!m.employeeByYear||typeof m.employeeByYear!=='object'||Array.isArray(m.employeeByYear)){
++  m.employeeByYear={};if(['no','yes','unknown'].includes(m.employee))m.employeeByYear[m.year]=m.employee;
++ }
++ if(!m.documentNoteByYear||typeof m.documentNoteByYear!=='object'||Array.isArray(m.documentNoteByYear)){
++  m.documentNoteByYear={};if(typeof m.documentNote==='string')m.documentNoteByYear[m.year]=m.documentNote;
++ }
++ m.employee=['no','yes','unknown'].includes(m.employeeByYear[m.year])?m.employeeByYear[m.year]:'unknown';
+  if(!Array.isArray(m.manual))m.manual=[];
+  if(!m.bankDetails||typeof m.bankDetails!=='object'||Array.isArray(m.bankDetails))m.bankDetails={};
+  if(!m.reviewed||typeof m.reviewed!=='object'||Array.isArray(m.reviewed))m.reviewed={};
+- m.documentNote=typeof m.documentNote==='string'?m.documentNote:'';
++ m.documentNote=typeof m.documentNoteByYear[m.year]==='string'?m.documentNoteByYear[m.year]:'';
+  return m;
+ };
+ const meiTypes=['servicos','comercio','industria'];
+@@ -899,9 +907,12 @@ function renderMEI(){
+ }
+ function meiUpdate(e){const m=meiNormalize();
+  if(e?.target?.id==='meiLimit'){const v=Number($('meiLimit').value);if(v>0&&v!==meiLegalLimit(m.year))m.limits[m.year]=v;else delete m.limits[m.year];}
+- m.year=Number($('meiYear').value);m.opening=$('meiOpening').value;m.employee=$('meiEmployee').value;save();renderMEI()}
++ if(e?.target?.id==='meiEmployee')m.employeeByYear[m.year]=$('meiEmployee').value;
++ if(e?.target?.id==='meiOpening')m.opening=$('meiOpening').value;
++ if(e?.target?.id==='meiYear')m.year=Number($('meiYear').value);
++ meiNormalize();save();renderMEI()}
+ for(const id of ['meiYear','meiOpening','meiLimit','meiEmployee'])$(id).addEventListener('change',meiUpdate);
+-$('meiDocumentNote').addEventListener('change',()=>{meiNormalize().documentNote=$('meiDocumentNote').value.trim();save();});
++$('meiDocumentNote').addEventListener('change',()=>{const m=meiNormalize();m.documentNoteByYear[m.year]=$('meiDocumentNote').value.trim();meiNormalize();save();});
+ $('meiBankRows').addEventListener('change',e=>{const id=e.target.dataset.meiKind||e.target.dataset.meiNf||e.target.dataset.meiInclude;if(!id)return;const m=meiNormalize(),d=m.bankDetails[id]||{};
+ if(e.target.dataset.meiKind)d.kind=e.target.value;if(e.target.dataset.meiNf)d.nf=e.target.value;if(e.target.dataset.meiInclude)d.include=e.target.checked;
+ m.bankDetails[id]=d;save();renderMEI();});
+diff --git a/sw.js b/sw.js
+index 1a9a982..00d8b3c 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,4 +1,4 @@
+-const CACHE='giba-financeiro-public-v10.2';
++const CACHE='giba-financeiro-public-v10.3';
+ const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png'];
+ const base=new URL(self.registration.scope);
+ const coreUrls=new Set(CORE.map(path=>new URL(path,base).href));
