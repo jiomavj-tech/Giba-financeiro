@@ -1,4 +1,9 @@
-GIBA Financeiro PWA — VERSÃO 10
+GIBA Financeiro PWA — VERSÃO 10.1
+
+NOVO NA 10.1
+- Exportação CSV protege campos de texto importados contra execução involuntária de fórmulas em planilhas; valores monetários permanecem numéricos.
+- Cache offline restrito às páginas e recursos do app; erros de arquivos não são substituídos pelo painel HTML.
+- Sem alterações nos bancos IndexedDB, classificação, limites MEI ou lançamentos. Faça backup privado antes de atualizar.
 
 NOVO NA 10
 - Teto do MEI por ano, pela LC 238/2026: R$ 81 mil até 2026, R$ 110 mil em 2027 e R$ 140 mil a partir de 2028. O teto proporcional do ano de abertura usa o valor mensal da lei (R$ 6.750 / R$ 9.166,67 / R$ 11.666,67). Se você trocar o teto de um ano, a troca vale só para aquele ano. A lei condiciona o aumento ao orçamento: confirme com o contador.
