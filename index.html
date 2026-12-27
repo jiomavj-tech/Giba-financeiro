@@ -220,7 +220,7 @@
 <section class="card section"><div class="sec-head"><div><h2>Visão das dívidas (total)</h2><p>Despesas ainda não atribuídas a uma conta não foram presumidas como PJ ou PF.</p></div></div><div class="legend"><span><i style="background:#19aa8d"></i>Pago</span><span><i style="background:#e19e63"></i>Em aberto</span></div><div class="meter" role="img" id="meter" aria-label="Proporção de valores pagos e em aberto"><div class="paid" id="paidBar" style="width:0%"></div><div class="open" id="openBar" style="width:100%"></div></div><div class="row-pair"><span>Boletos e notas</span><b id="catBoletos">—</b></div><div class="row-pair"><span>Cartões (faturas integrais)</span><b id="catCartoes">—</b></div><div class="row-pair"><span>Empréstimos</span><b id="catLoans">—</b></div><div class="row-pair"><span>Outras contas</span><b id="catOther">—</b></div><div class="row-pair"><span>Compromissos futuros cadastrados</span><b id="remainingFuture">—</b></div><div class="row-pair"><span>Datas ou valores estimados</span><b id="uncertain">—</b></div><div class="sec-head" style="margin-top:23px;margin-bottom:5px"><div><h2 style="font-size:16px">Próximos 6 meses</h2><p>Toque no mês para abrir os detalhes.</p></div></div><div class="period-list" id="periodList"></div></section></div>
 <section class="card list-card"><div class="list-head"><div><h2>Contas e vencimentos</h2><p style="margin:4px 0 0;color:#7a8c9f;font-size:12px">Use “Editar” para atribuir cada dívida à conta pessoal ou empresarial. O filtro altera a lista, não a meta consolidada.</p></div><div class="filters"><select id="debtAccount" aria-label="Filtrar obrigações por conta"><option value="all">Todas as contas</option><option value="pj">Somente empresa</option><option value="pf">Somente pessoal</option><option value="unassigned">Conta a definir</option></select><button class="filter on" data-filter="all">Todos</button><button class="filter" data-filter="pending">Em aberto</button><button class="filter" data-filter="paid">Pagos</button><select id="category" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option><option>Boleto</option><option>Nota fiscal</option><option>Cartão</option><option>Empréstimo</option><option>Outros</option></select></div></div><div class="table-scroll"><table><thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th>Conta</th><th>Situação</th><th style="text-align:right">Valor</th><th style="text-align:right">Ações</th></tr></thead><tbody id="debts"></tbody></table></div><div class="bottom"><span id="tableSummary">—</span><span>As faturas incluem as compras detalhadas nas capturas. Não lance compras internas novamente.</span></div></section>
 
-<footer class="footer">GIBA Soluções · Painel financeiro offline v10.3 · <b>Os dados ficam neste dispositivo/navegador.</b> Exporte um backup periodicamente. Agenda Google não sincronizada automaticamente.</footer></main>
+<footer class="footer">GIBA Soluções · Painel financeiro offline v10.4 · <b>Os dados ficam neste dispositivo/navegador.</b> Exporte um backup periodicamente. Agenda Google não sincronizada automaticamente.</footer></main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><form class="panel" id="debtForm"><h2 id="modalTitle">Nova conta</h2><p>Cadastre uma obrigação ou edite um lançamento já existente.</p><div class="modal-grid"><label class="field wide">Descrição<input id="fName" required maxlength="160" placeholder="Ex.: Compra de materiais"></label><label class="field">Valor (R$)<input id="fAmount" type="number" step="0.01" min="0.01" required inputmode="decimal"></label><label class="field">Conta responsável<select id="fAccount"><option value="unassigned">A definir</option><option value="pj">Empresa</option><option value="pf">Pessoal</option></select></label><label class="field">Categoria<select id="fCategory"><option>Boleto</option><option>Nota fiscal</option><option>Cartão</option><option>Empréstimo</option><option>Outros</option></select></label><label class="field">Data do vencimento<input id="fDate" type="date"></label><label class="field">Mês de referência<input id="fMonth" type="month" required></label><label class="field">Situação<select id="fStatus"><option value="pending">Em aberto</option><option value="paid">Pago</option></select></label><label class="field">Tipo de data<select id="fConfidence"><option value="confirmed">Confirmada</option><option value="estimate">Estimada / confirmar</option></select></label><label class="field wide">Observações<textarea id="fNote" rows="3" placeholder="Número do documento, detalhes, etc."></textarea></label></div><div class="modal-buttons"><button type="button" class="btn danger" id="deleteRecord" hidden>Excluir</button><span style="flex:1"></span><button type="button" class="btn light" id="cancel">Cancelar</button><button type="submit" class="btn primary">Salvar conta</button></div></form></div>
 <div class="modal overdue-modal" id="overdueModal" role="dialog" aria-modal="true" aria-labelledby="overdueTitle" aria-describedby="overdueIntro">
  <div class="panel"><h2 id="overdueTitle">⚠ Pagamentos vencidos em aberto</h2><p id="overdueIntro">Atenção: há contas com vencimento anterior a hoje ainda sem baixa no painel. Confirme o pagamento ou anexe uma foto.</p>
@@ -938,27 +938,38 @@ $('meiManualDate').value=today();
 function cyrb53(str,seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);}
 function parseOfxAmount(raw){let v=String(raw||'').replace(/\s/g,'');if(!v)return null;const neg=v.startsWith('-');v=v.replace(/^[+-]/,'');
+ // Decimal simples ou valor agrupado em milhares, não notação científica/hexadecimal.
+ if(!/^(?:\d+(?:[.,]\d+)?|[.,]\d+|\d{1,3}(?:\.\d{3})+,\d+|\d{1,3}(?:,\d{3})+\.\d+)$/.test(v))return null;
  const lc=v.lastIndexOf(','),ld=v.lastIndexOf('.');if(lc>-1&&ld>-1)v=lc>ld?v.replace(/\./g,'').replace(',','.'):v.replace(/,/g,'');else if(lc>-1)v=v.replace(',','.');
  const n=Number(v);return Number.isFinite(n)?{value:n,neg}:null}
 const OFX_DEBIT_TYPES=new Set(['DEBIT','PAYMENT','CHECK','FEE','SRVCHG','ATM','POS','DIRECTDEBIT','REPEATPMT','CASH']);
 function ofxTag(block,k){const m=String(block).match(new RegExp('<'+k+'>([^<\\r\\n]*)','i'));return m?m[1].trim():''}
-function ofxDate(d){return /^\d{8}/.test(d)?`${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}`:''}
+function ofxDate(d){if(!/^\d{8}/.test(d))return '';const y=Number(d.slice(0,4)),m=Number(d.slice(4,6)),day=Number(d.slice(6,8)),date=new Date(Date.UTC(y,m-1,day));
+ if(y<1900||y>2200||date.getUTCFullYear()!==y||date.getUTCMonth()+1!==m||date.getUTCDate()!==day)return '';
+ if(/^\d{14}/.test(d)&&(Number(d.slice(8,10))>23||Number(d.slice(10,12))>59||Number(d.slice(12,14))>59))return '';
+ return `${d.slice(0,4)}-${d.slice(4,6)}-${d.slice(6,8)}`}
 function parseOFX(text){
  if(!/<OFX>/i.test(text))throw Error('O arquivo não parece ser um extrato OFX.');
  const parts=text.split(/<STMTTRN>/i),head=parts[0];
  const info={acctid:ofxTag(head,'ACCTID'),holder:ofxTag(head,'HOLDER'),balance:null,balanceDate:''};
  const bal=parseOfxAmount(ofxTag(text,'BALAMT'));if(bal)info.balance=bal.neg?-bal.value:bal.value;
  const asOf=ofxDate(ofxTag(text.split(/<LEDGERBAL>/i)[1]||'','DTASOF'));
- const rows=[],skipped=[],seen=new Map();
+ const rows=[],skipped=[],seen=new Map(),seenFit=new Map();
  for(const raw of parts.slice(1)){const b=raw.split(/<\/STMTTRN>/i)[0];
   const type=ofxTag(b,'TRNTYPE').toUpperCase(),dt=ofxTag(b,'DTPOSTED'),fit=ofxTag(b,'FITID'),memo=ofxTag(b,'MEMO');
   const name=(ofxTag(b,'NAME')||memo).replace(/\s+/g,' ').trim();const a=parseOfxAmount(ofxTag(b,'TRNAMT'));
   if(!ofxDate(dt)||!a||!(a.value>0)){skipped.push({why:'sem data ou valor',name});continue}
   // "SALDO ANTERIOR" vem como crédito em alguns bancos: não é movimentação e não pode virar receita.
   if(/^SALDO\b/.test(normalizedName(name))){skipped.push({why:'linha de saldo',name,amount:a.value});continue}
-  const amount=Math.round((a.neg||OFX_DEBIT_TYPES.has(type)?-a.value:a.value)*100)/100;
-  const base=[dt,amount.toFixed(2),normalizedName(name)].join('|'),n=(seen.get(base)||0)+1;seen.set(base,n);
-  rows.push({date:ofxDate(dt),time:/^\d{14}/.test(dt)?`${dt.slice(8,10)}:${dt.slice(10,12)}:${dt.slice(12,14)}`:'',amount,description:name||'(sem descrição)',fitid:fit&&fit!=='0'?fit:'',fpBase:base+(n>1?'#'+n:'')});
+  const amount=Math.round((a.neg||OFX_DEBIT_TYPES.has(type)?-a.value:a.value)*100)/100,fitid=fit&&fit!=='0'?fit:'';
+  const base=[dt,amount.toFixed(2),normalizedName(name)].join('|');
+  if(fitid&&seenFit.has(fitid)){
+   if(seenFit.get(fitid)!==base)throw Error('O extrato contém o mesmo identificador bancário com informações divergentes. Solicite um arquivo corrigido; nada foi importado.');
+   skipped.push({why:'identificador repetido no arquivo',name,amount});continue;
+  }
+  if(fitid)seenFit.set(fitid,base);
+  const n=(seen.get(base)||0)+1;seen.set(base,n);
+  rows.push({date:ofxDate(dt),time:/^\d{14}/.test(dt)?`${dt.slice(8,10)}:${dt.slice(10,12)}:${dt.slice(12,14)}`:'',amount,description:name||'(sem descrição)',fitid,fpBase:base+(n>1?'#'+n:'')});
  }
  if(!rows.length)throw Error('Nenhuma movimentação encontrada no arquivo.');
  const ds=rows.map(r=>r.date).sort();info.min=ds[0];info.max=ds[ds.length-1];info.balanceDate=asOf||info.max;
@@ -976,7 +987,9 @@ function planOfx(parsed,account){
  for(const t of existing){if(t.fitid)byFit.set(t.fitid,t);if(t.fp)byFp.set(t.fp,t);}
  const plan={account,info:parsed.info,skipped:parsed.skipped,dup:[],upgrade:[],suspect:[],add:[]},matched=new Set(),rest=[];
  // 1) Já importados: mesmo código do banco ou mesma impressão digital (data/hora + valor + nome).
- for(const r of rows){const hit=(r.fitid&&byFit.get(r.fitid))||byFp.get(r.fp);if(hit){plan.dup.push(r);matched.add(hit.txid)}else rest.push(r)}
+ for(const r of rows){const exact=r.fitid&&byFit.get(r.fitid),hit=exact||byFp.get(r.fp);
+  if(exact&&(Math.abs(Number(exact.amount)-r.amount)>=0.005||exact.date!==r.date))throw Error('Um identificador bancário já está no histórico com data ou valor diferente. Revise o extrato antes de importar; os registros existentes não foram alterados.');
+  if(hit){plan.dup.push(r);matched.add(hit.txid)}else rest.push(r)}
  // 2) Lançamentos antigos (vindos do PDF/JSON, sem impressão digital): reconhecer e manter a classificação.
  const legacy=existing.filter(t=>!t.fp&&!t.fitid);
  for(const r of rest){
@@ -1008,10 +1021,12 @@ let ofxParsed=null,ofxPlan=null;
 function maskHolder(s){return String(s||'').replace(/\d{11}/g,'***********').replace(/\s+/g,' ').trim()}
 function guessOfxAccount(info){const map=prefs.bankMeta?.accounts||{};if(info.acctid&&map[info.acctid])return map[info.acctid];return /\/0001-|CNPJ/i.test(info.holder)?'pj':'pf'}
 function ofxConfirmLabel(){const p=ofxPlan;if(!p)return;const n=p.add.length+($('ofxIncludeSuspect').checked?p.suspect.length:0);$('ofxConfirm').disabled=!(n||p.upgrade.length);$('ofxConfirm').textContent=n?`Importar ${n} lançamento(s)`:p.upgrade.length?'Atualizar lançamentos antigos':'Nada novo para importar'}
-function renderOfxPlan(){ofxPlan=planOfx(ofxParsed,$('ofxAccount').value);const p=ofxPlan,i=p.info,known=prefs.bankMeta?.accounts?.[i.acctid];
+function renderOfxPlan(){ofxPlan=null;$('ofxConfirm').disabled=true;
+ try{ofxPlan=planOfx(ofxParsed,$('ofxAccount').value)}catch(e){$('ofxCounts').replaceChildren();$('ofxSuspectBox').hidden=true;$('ofxNote').textContent=e.message;throw e}
+ const p=ofxPlan,i=p.info,known=prefs.bankMeta?.accounts?.[i.acctid];
  $('ofxInfo').innerHTML=`<div><b>Titular:</b> ${safeText(maskHolder(i.holder)||'não informado')}</div><div><b>Conta no banco:</b> ${safeText(i.acctid||'não informada')}${known?' · já importada antes como '+(known==='pj'?'Empresa':'Pessoal'):''}</div><div><b>Período:</b> ${bankDate(i.min)} a ${bankDate(i.max)} · ${ofxParsed.rows.length} movimentações</div>${i.balance!==null?`<div><b>Saldo informado no arquivo:</b> ${money.format(i.balance)}</div>`:''}`;
  const c=(cls,label,n)=>`<div class="ofx-count ${cls}"><small>${label}</small><strong>${n}</strong></div>`;
- $('ofxCounts').innerHTML=c('good','Novos para adicionar',p.add.length)+c('','Já existiam (ignorados)',p.dup.length)+c('','Antigos reconhecidos (classificação mantida)',p.upgrade.length)+c(p.suspect.length?'warn':'','Possíveis repetidos (não entram)',p.suspect.length)+(p.skipped.length?c('','Linhas de saldo ignoradas',p.skipped.length):'');
+ $('ofxCounts').innerHTML=c('good','Novos para adicionar',p.add.length)+c('','Já existiam (ignorados)',p.dup.length)+c('','Antigos reconhecidos (classificação mantida)',p.upgrade.length)+c(p.suspect.length?'warn':'','Possíveis repetidos (não entram)',p.suspect.length)+[['linha de saldo','Linhas de saldo ignoradas'],['sem data ou valor','Linhas com data/valor inválido'],['identificador repetido no arquivo','Repetições no próprio arquivo']].map(([why,label])=>{const n=p.skipped.filter(x=>x.why===why).length;return n?c(why==='sem data ou valor'?'warn':'',label,n):''}).join('');
  $('ofxSuspectBox').hidden=!p.suspect.length;$('ofxSuspectN').textContent=p.suspect.length;$('ofxIncludeSuspect').checked=false;
  $('ofxSuspectList').innerHTML=p.suspect.slice(0,40).map(s=>`<div><b>${bankDate(s.row.date)} ${safeText(s.row.time.slice(0,5))} · ${safeText(s.row.description)} · ${money.format(s.row.amount)}</b><br>Parece com: ${bankDate(s.tx.date)}${s.tx.time?' '+safeText(String(s.tx.time).slice(0,5)):''} · ${safeText(s.tx.description)} (${s.why})</div>`).join('')+(p.suspect.length>40?`<div>…e mais ${p.suspect.length-40}.</div>`:'');
  $('ofxNote').textContent=(known&&known!==p.account?'ATENÇÃO: esta conta do banco já foi importada como '+(known==='pj'?'Empresa':'Pessoal')+'. Confira a conta escolhida. ':'')+'Entradas novas chegam como "a confirmar" e só somam no MEI depois que você classificar. Recomendo baixar um backup antes.';
@@ -1022,7 +1037,7 @@ $('ofxBtn').onclick=()=>$('ofxFile').click();
 $('ofxFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{if(f.size>10*1024*1024)throw Error('Arquivo grande demais para um extrato.');
  ofxParsed=parseOFX(await readOfxFile(f));$('ofxAccount').value=guessOfxAccount(ofxParsed.info);renderOfxPlan();$('ofxModal').classList.add('open');
  }catch(err){alert('Não foi possível ler o extrato: '+err.message)}finally{e.target.value=''}};
-$('ofxAccount').onchange=renderOfxPlan;$('ofxIncludeSuspect').onchange=ofxConfirmLabel;
+$('ofxAccount').onchange=()=>{try{renderOfxPlan()}catch(err){alert(err.message)}};$('ofxIncludeSuspect').onchange=ofxConfirmLabel;
 function closeOfx(){$('ofxModal').classList.remove('open');ofxParsed=null;ofxPlan=null}
 $('ofxCancel').onclick=closeOfx;$('ofxModal').addEventListener('click',e=>{if(e.target===$('ofxModal'))closeOfx()});
 $('ofxBackupFirst').onclick=()=>exportFullBackup();

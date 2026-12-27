@@ -1,4 +1,8 @@
-GIBA Financeiro PWA — VERSÃO 10.3
+GIBA Financeiro PWA — VERSÃO 10.4
+
+NOVO NA 10.4
+- OFX: repetições exatas do mesmo identificador bancário no próprio arquivo não entram duas vezes. Identificadores com dados divergentes impedem a importação até conferência.
+- Datas inválidas e valores em formato indevido são contados na prévia; saldo anterior continua ignorado. A confirmação permanece necessária; lançamentos e classificações já existentes não são removidos.
 
 NOVO NA 10.3
 - A informação de empregado e as observações documentais são separadas por ano de referência. Os campos legados são mantidos no último ano selecionado; revise-os. Outros anos começam sem confirmação.
