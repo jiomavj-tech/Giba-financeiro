@@ -1,0 +1,11 @@
+# Regressão (dados exclusivamente fictícios)
+Execute na raiz do repositório:
+- `node tests/regression.mjs`: sintaxe, células CSV e política de cache.
+- `python -m pip install playwright` e `python -m playwright install chromium`.
+- `python tests/browser.py`: IndexedDB, CSV, backup cifrado, reabertura offline (360/400/1200 px).
+- `python tests/restaurar.py`: restauração/undo de fotos, recarga e falha de gravação (360/400 px).
+- `python tests/mei-anos.py`: exercícios independentes, migração, prévia anual e teto proporcional (360/400 px).
+- `python tests/ofx.py`: prévia, rejeições, deduplicação e classificação preservada (360/400 px).
+
+O servidor dos testes é local e cada cenário usa um perfil de navegador novo. Não use o perfil real, extratos, comprovantes ou backups do usuário.
+A CI não publica. Antes de atualizar o app utilizado no aparelho, faça e confira um backup privado completo no próprio aparelho, inclusive fotos, conforme LEIA-ME.txt. Não limpe os dados do navegador.

@@ -2,7 +2,7 @@
 from playwright.sync_api import sync_playwright,expect
 from pathlib import Path
 from functools import partial
-import http.server,threading,json
+import http.server,threading,json,re
 ROOT=Path(__file__).resolve().parents[1]
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
@@ -15,7 +15,8 @@ with sync_playwright() as p:
   ctx=browser.new_context(viewport={'width':width,'height':800},accept_downloads=True)
   pg=ctx.new_page(); errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
   pg.goto(url,wait_until='load');pg.wait_for_function('idbLoaded')
-  expect(pg.locator('.footer')).to_contain_text('v10.4')
+  expected=re.search(r'VERSÃO (\d+(?:\.\d+)*)',(ROOT/'LEIA-ME.txt').read_text()).group(1)
+  expect(pg.locator('.footer')).to_contain_text('v'+expected)
   assert pg.evaluate('data.length===0 && bankSeed.length===0')
   # Constrói dados sintéticos sem acessar backups ou movimentações reais.
   pg.evaluate("""()=>{data=[{id:'teste-a',name:'=1+1',amount:-42.5,month:'2026-12',date:'2026-12-02',status:'paid',account:'pj',category:'Teste'}];bankSeed=[];save();}""")
