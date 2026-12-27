@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -24,3 +26,9 @@ jobs:
       - run: python tests/restaurar.py
       - run: python tests/mei-anos.py
       - run: python tests/ofx.py
+      - name: Reproduzir defeitos da v10.4 em perfil fictício
+        run: |
+          mkdir -p /tmp/fin-baseline
+          git archive 237b71888102dd0b97fd1a4b25cd1acb41c6e48e index.html sw.js manifest.webmanifest icons | tar -x -C /tmp/fin-baseline
+          FIN_TEST_ROOT=/tmp/fin-baseline FIN_BASELINE=1 python tests/durable.py
+      - run: python tests/durable.py

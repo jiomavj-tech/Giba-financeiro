@@ -1,4 +1,8 @@
-GIBA Financeiro PWA — VERSÃO 10.4
+GIBA Financeiro PWA — VERSÃO 10.5
+
+NOVO NA 10.5
+- OFX só anuncia sucesso depois da gravação confirmada no IndexedDB. Falha reverte o estado em memória, preserva classificações e permite tentar novamente pela prévia.
+- Backup valida cada linha do extrato antes de gravar ou substituir comprovantes; datas/contas/valores inválidos ou IDs duplicados são rejeitados. Extratos legados sem ID continuam compatíveis; valores decimais em texto são normalizados para número.
 
 NOVO NA 10.4
 - OFX: repetições exatas do mesmo identificador bancário no próprio arquivo não entram duas vezes. Identificadores com dados divergentes impedem a importação até conferência.

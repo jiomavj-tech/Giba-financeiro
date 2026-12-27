@@ -9,3 +9,5 @@ Execute na raiz do repositório:
 
 O servidor dos testes é local e cada cenário usa um perfil de navegador novo. Não use o perfil real, extratos, comprovantes ou backups do usuário.
 A CI não publica. Antes de atualizar o app utilizado no aparelho, faça e confira um backup privado completo no próprio aparelho, inclusive fotos, conforme LEIA-ME.txt. Não limpe os dados do navegador.
+
+- `python tests/durable.py`: falha simulada de gravação OFX, nova tentativa, validação de extrato no backup e migração de dados legados. A CI também reproduz os defeitos na versão-base 10.4 em outro perfil sintético.
