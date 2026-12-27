@@ -15,7 +15,7 @@ with sync_playwright() as p:
   ctx=browser.new_context(viewport={'width':width,'height':800},accept_downloads=True)
   pg=ctx.new_page(); errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
   pg.goto(url,wait_until='load');pg.wait_for_function('idbLoaded')
-  expect(pg.locator('.footer')).to_contain_text('v10.1')
+  expect(pg.locator('.footer')).to_contain_text('v10.2')
   assert pg.evaluate('data.length===0 && bankSeed.length===0')
   # Constrói dados sintéticos sem acessar backups ou movimentações reais.
   pg.evaluate("""()=>{data=[{id:'teste-a',name:'=1+1',amount:-42.5,month:'2026-12',date:'2026-12-02',status:'paid',account:'pj',category:'Teste'}];bankSeed=[];save();}""")
