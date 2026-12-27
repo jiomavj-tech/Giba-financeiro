@@ -1,4 +1,39 @@
-GIBA Financeiro PWA — VERSÃO 10
+GIBA Financeiro PWA — VERSÃO 10.9
+
+NOVO NA 10.9
+- Restauração e desfazer registram diário privado antes de alterar as fotos. Em caso de interrupção, a próxima abertura reconcilia comprovantes com o estado financeiro confirmado. A cópia de desfazer fica disponível até conclusão; se a recuperação não for possível, o painel bloqueia novas gravações e preserva o diário.
+
+NOVO NA 10.8
+- Fotos presentes em backup legado são vinculadas ao lançamento mesmo quando faltam os metadados; a reexportação mantém a imagem. Restauração não impõe limite arbitrário de 300 fotos, mas valida tamanho/formato de cada arquivo. Ausência de fotos exige confirmação explícita e mantém aviso; listas malformadas são rejeitadas. Backup parcial não renova a data de backup completo.
+
+NOVO NA 10.7
+- Baixa de pagamento só confirma após gravação dos dados. Diário privado conserva comprovante anterior durante troca e reconcilia interrupções na próxima abertura. Exclusão só remove comprovante após confirmação da exclusão do lançamento; falha na remoção deixa arquivo no aparelho.
+
+NOVO NA 10.6
+- Fila de gravação captura cópias imutáveis de cada alteração. Se não há cópia no localStorage, o painel indica gravação pendente até a confirmação do IndexedDB e não anuncia sucesso prematuro. Em caso de falha, mostra alerta e mantém as alterações em memória para backup.
+- Migração aguarda leitura inicial. O marcador do banco principal impede substituir um IndexedDB ausente/ilegível por espelho antigo; sem marcador, espelho mais recente atualiza o banco. Não abra o painel em várias abas ao mesmo tempo; não há mesclagem automática entre abas.
+
+NOVO NA 10.5
+- OFX só anuncia sucesso depois da gravação confirmada no IndexedDB. Falha reverte o estado em memória, preserva classificações e permite tentar novamente pela prévia.
+- Backup valida cada linha do extrato antes de gravar ou substituir comprovantes; datas/contas/valores inválidos ou IDs duplicados são rejeitados. Extratos legados sem ID continuam compatíveis; valores decimais em texto são normalizados para número.
+
+NOVO NA 10.4
+- OFX: repetições exatas do mesmo identificador bancário no próprio arquivo não entram duas vezes. Identificadores com dados divergentes impedem a importação até conferência.
+- Datas inválidas e valores em formato indevido são contados na prévia; saldo anterior continua ignorado. A confirmação permanece necessária; lançamentos e classificações já existentes não são removidos.
+
+NOVO NA 10.3
+- A informação de empregado e as observações documentais são separadas por ano de referência. Os campos legados são mantidos no último ano selecionado; revise-os. Outros anos começam sem confirmação.
+- Fontes oficiais da LC 238/2026: https://legis.senado.gov.br/norma/44276013/publicacao/44280206 (arts. 2º e 10: R$ 110 mil em 2027, R$ 140 mil a partir de 1º/01/2028; art. 3º: condição orçamentária); https://www.gov.br/memp/pt-br/assuntos/noticias/meis-e-pequenos-negocios-devem-ficar-atentos-aos-prazos-de-janeiro. Referências auxiliares, não declaração fiscal.
+
+NOVO NA 10.2
+- Restauração pede confirmação explícita para arquivos sem extrato, evita misturar dados antigos e aguarda a gravação permanente antes de anunciar sucesso.
+- O botão de desfazer continua disponível após fechar/reabrir. A cópia anterior inclui comprovantes substituídos nesta restauração; cópias antigas não recuperam fotos sobrescritas antes desta versão.
+- A gravação das fotos e dos dados usa bancos locais separados; em caso de falha, a cópia fica disponível para desfazer. Exporte um backup privado completo antes de atualizar ou restaurar.
+
+NOVO NA 10.1
+- Exportação CSV protege campos de texto importados contra execução involuntária de fórmulas em planilhas; valores monetários permanecem numéricos.
+- Cache offline restrito às páginas e recursos do app; erros de arquivos não são substituídos pelo painel HTML.
+- Sem alterações nos bancos IndexedDB, classificação, limites MEI ou lançamentos. Faça backup privado antes de atualizar.
 
 NOVO NA 10
 - Teto do MEI por ano, pela LC 238/2026: R$ 81 mil até 2026, R$ 110 mil em 2027 e R$ 140 mil a partir de 2028. O teto proporcional do ano de abertura usa o valor mensal da lei (R$ 6.750 / R$ 9.166,67 / R$ 11.666,67). Se você trocar o teto de um ano, a troca vale só para aquele ano. A lei condiciona o aumento ao orçamento: confirme com o contador.

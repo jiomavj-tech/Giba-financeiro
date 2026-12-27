@@ -1,0 +1,55 @@
+name: Validar GIBA Financeiro
+on:
+  push:
+    branches: [main, 'revisao-financeiro-*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regressao:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/regression.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tests/browser.py
+      - run: python tests/restaurar.py
+      - run: python tests/mei-anos.py
+      - run: python tests/ofx.py
+      - name: Reproduzir defeitos da v10.4 em perfil fictício
+        run: |
+          mkdir -p /tmp/fin-baseline
+          git archive 237b71888102dd0b97fd1a4b25cd1acb41c6e48e index.html sw.js manifest.webmanifest icons | tar -x -C /tmp/fin-baseline
+          FIN_TEST_ROOT=/tmp/fin-baseline FIN_BASELINE=1 python tests/durable.py
+      - run: python tests/durable.py
+      - name: Reproduzir fila mutável e migração insegura em v10.4
+        run: FIN_TEST_ROOT=/tmp/fin-baseline FIN_BASELINE=1 python tests/storage.py
+      - run: python tests/storage.py
+      - name: Reproduzir perda de comprovantes em v10.6
+        run: |
+          mkdir -p /tmp/fin-baseline-pay
+          git archive 35bb2861ef8fccc0ef55a4f15af4620c6f5d51a4 index.html sw.js manifest.webmanifest icons | tar -x -C /tmp/fin-baseline-pay
+          FIN_TEST_ROOT=/tmp/fin-baseline-pay FIN_BASELINE=1 python tests/payments.py
+      - run: python tests/payments.py
+      - name: Reproduzir defeitos de backup v10.7
+        run: |
+          mkdir -p /tmp/fin-baseline-backup
+          git archive 8f59b0f38800375d85c3f3afb37880ab204c6aeb index.html sw.js manifest.webmanifest icons | tar -x -C /tmp/fin-baseline-backup
+          FIN_TEST_ROOT=/tmp/fin-baseline-backup FIN_BASELINE=1 python tests/backup-photos.py
+      - run: python tests/backup-photos.py
+      - name: Reproduzir interrupção de restauração e undo v10.8
+        run: |
+          mkdir -p /tmp/fin-baseline-restore
+          git archive 7ffdcea788a3df1a9914f6d7756f0b5cad15fc57 index.html sw.js manifest.webmanifest icons | tar -x -C /tmp/fin-baseline-restore
+          FIN_TEST_ROOT=/tmp/fin-baseline-restore FIN_BASELINE=1 python tests/restore-crash.py
+      - run: python tests/restore-crash.py
