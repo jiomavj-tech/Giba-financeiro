@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 10.6
+GIBA Financeiro PWA — VERSÃO 10.7
+
+NOVO NA 10.7
+- Baixa de pagamento só confirma após gravação dos dados. Diário privado conserva comprovante anterior durante troca e reconcilia interrupções na próxima abertura. Exclusão só remove comprovante após confirmação da exclusão do lançamento; falha na remoção deixa arquivo no aparelho.
 
 NOVO NA 10.6
 - Fila de gravação captura cópias imutáveis de cada alteração. Se não há cópia no localStorage, o painel indica gravação pendente até a confirmação do IndexedDB e não anuncia sucesso prematuro. Em caso de falha, mostra alerta e mantém as alterações em memória para backup.

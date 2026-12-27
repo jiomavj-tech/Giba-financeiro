@@ -35,3 +35,9 @@ jobs:
       - name: Reproduzir fila mutável e migração insegura em v10.4
         run: FIN_TEST_ROOT=/tmp/fin-baseline FIN_BASELINE=1 python tests/storage.py
       - run: python tests/storage.py
+      - name: Reproduzir perda de comprovantes em v10.6
+        run: |
+          mkdir -p /tmp/fin-baseline-pay
+          git archive 35bb2861ef8fccc0ef55a4f15af4620c6f5d51a4 index.html sw.js manifest.webmanifest icons | tar -x -C /tmp/fin-baseline-pay
+          FIN_TEST_ROOT=/tmp/fin-baseline-pay FIN_BASELINE=1 python tests/payments.py
+      - run: python tests/payments.py

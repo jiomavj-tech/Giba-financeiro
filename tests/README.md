@@ -13,3 +13,5 @@ A CI não publica. Antes de atualizar o app utilizado no aparelho, faça e confi
 - `python tests/durable.py`: falha simulada de gravação OFX, nova tentativa, validação de extrato no backup e migração de dados legados. A CI também reproduz os defeitos na versão-base 10.4 em outro perfil sintético.
 
 - `python tests/storage.py`: fila IndexedDB imutável, indicação de gravação, falha simulada, migração e proteção contra banco principal ausente. A CI reproduz em perfil fictício os defeitos da 10.4. Não simula uso simultâneo entre abas; mantenha uma aba.
+
+- `python tests/payments.py`: baixa e exclusão com comprovante, falha e retry, recuperação de interrupção antes/depois da confirmação. CI reproduz defeitos da 10.6.

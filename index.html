@@ -222,7 +222,7 @@
 <section class="card section"><div class="sec-head"><div><h2>Visão das dívidas (total)</h2><p>Despesas ainda não atribuídas a uma conta não foram presumidas como PJ ou PF.</p></div></div><div class="legend"><span><i style="background:#19aa8d"></i>Pago</span><span><i style="background:#e19e63"></i>Em aberto</span></div><div class="meter" role="img" id="meter" aria-label="Proporção de valores pagos e em aberto"><div class="paid" id="paidBar" style="width:0%"></div><div class="open" id="openBar" style="width:100%"></div></div><div class="row-pair"><span>Boletos e notas</span><b id="catBoletos">—</b></div><div class="row-pair"><span>Cartões (faturas integrais)</span><b id="catCartoes">—</b></div><div class="row-pair"><span>Empréstimos</span><b id="catLoans">—</b></div><div class="row-pair"><span>Outras contas</span><b id="catOther">—</b></div><div class="row-pair"><span>Compromissos futuros cadastrados</span><b id="remainingFuture">—</b></div><div class="row-pair"><span>Datas ou valores estimados</span><b id="uncertain">—</b></div><div class="sec-head" style="margin-top:23px;margin-bottom:5px"><div><h2 style="font-size:16px">Próximos 6 meses</h2><p>Toque no mês para abrir os detalhes.</p></div></div><div class="period-list" id="periodList"></div></section></div>
 <section class="card list-card"><div class="list-head"><div><h2>Contas e vencimentos</h2><p style="margin:4px 0 0;color:#7a8c9f;font-size:12px">Use “Editar” para atribuir cada dívida à conta pessoal ou empresarial. O filtro altera a lista, não a meta consolidada.</p></div><div class="filters"><select id="debtAccount" aria-label="Filtrar obrigações por conta"><option value="all">Todas as contas</option><option value="pj">Somente empresa</option><option value="pf">Somente pessoal</option><option value="unassigned">Conta a definir</option></select><button class="filter on" data-filter="all">Todos</button><button class="filter" data-filter="pending">Em aberto</button><button class="filter" data-filter="paid">Pagos</button><select id="category" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option><option>Boleto</option><option>Nota fiscal</option><option>Cartão</option><option>Empréstimo</option><option>Outros</option></select></div></div><div class="table-scroll"><table><thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th>Conta</th><th>Situação</th><th style="text-align:right">Valor</th><th style="text-align:right">Ações</th></tr></thead><tbody id="debts"></tbody></table></div><div class="bottom"><span id="tableSummary">—</span><span>As faturas incluem as compras detalhadas nas capturas. Não lance compras internas novamente.</span></div></section>
 
-<footer class="footer">GIBA Soluções · Painel financeiro offline v10.6 · <b>Os dados ficam neste dispositivo/navegador.</b> Exporte um backup periodicamente. Agenda Google não sincronizada automaticamente.</footer></main>
+<footer class="footer">GIBA Soluções · Painel financeiro offline v10.7 · <b>Os dados ficam neste dispositivo/navegador.</b> Exporte um backup periodicamente. Agenda Google não sincronizada automaticamente.</footer></main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><form class="panel" id="debtForm"><h2 id="modalTitle">Nova conta</h2><p>Cadastre uma obrigação ou edite um lançamento já existente.</p><div class="modal-grid"><label class="field wide">Descrição<input id="fName" required maxlength="160" placeholder="Ex.: Compra de materiais"></label><label class="field">Valor (R$)<input id="fAmount" type="number" step="0.01" min="0.01" required inputmode="decimal"></label><label class="field">Conta responsável<select id="fAccount"><option value="unassigned">A definir</option><option value="pj">Empresa</option><option value="pf">Pessoal</option></select></label><label class="field">Categoria<select id="fCategory"><option>Boleto</option><option>Nota fiscal</option><option>Cartão</option><option>Empréstimo</option><option>Outros</option></select></label><label class="field">Data do vencimento<input id="fDate" type="date"></label><label class="field">Mês de referência<input id="fMonth" type="month" required></label><label class="field">Situação<select id="fStatus"><option value="pending">Em aberto</option><option value="paid">Pago</option></select></label><label class="field">Tipo de data<select id="fConfidence"><option value="confirmed">Confirmada</option><option value="estimate">Estimada / confirmar</option></select></label><label class="field wide">Observações<textarea id="fNote" rows="3" placeholder="Número do documento, detalhes, etc."></textarea></label></div><div class="modal-buttons"><button type="button" class="btn danger" id="deleteRecord" hidden>Excluir</button><span style="flex:1"></span><button type="button" class="btn light" id="cancel">Cancelar</button><button type="submit" class="btn primary">Salvar conta</button></div></form></div>
 <div class="modal overdue-modal" id="overdueModal" role="dialog" aria-modal="true" aria-labelledby="overdueTitle" aria-describedby="overdueIntro">
  <div class="panel"><h2 id="overdueTitle">⚠ Pagamentos vencidos em aberto</h2><p id="overdueIntro">Atenção: há contas com vencimento anterior a hoje ainda sem baixa no painel. Confirme o pagamento ou anexe uma foto.</p>
@@ -347,7 +347,7 @@ function renderAll(){writePrefs();render();renderBank();renderMEI();renderClassC
 async function loadFromIdb(){
  const flag=(()=>{try{return localStorage.getItem(IDB_FLAG)==='1'}catch(_){return false}})();if(flag)lsMirror=false;
  if(!idbHealthy){idbLoaded=true;if(flag){storageBlocked=true;storageFailed(Error('IndexedDB indisponível'))}return}
- try{const st=await dataOp('kv','readonly','get','state');const lsAt=persisted?.savedAt||'';idbLoaded=true;
+ try{const st=await dataOp('kv','readonly','get','state');await recoverPaymentJournal(st);const lsAt=persisted?.savedAt||'';idbLoaded=true;
   // O marcador significa que o IndexedDB contém dados que não cabem na cópia local.
   // Nunca substitua um banco ausente ou ilegível por uma cópia que pode estar incompleta.
   if(flag&&(!st||!Array.isArray(st.items)))throw Error('O banco principal está ausente ou ilegível; a cópia local pode ser antiga.');
@@ -402,17 +402,37 @@ $('overdueList').addEventListener('click',e=>{const id=e.target.closest('[data-l
 $('payCancel').onclick=closePayForm;
 $('payModal').addEventListener('click',e=>{if(e.target===$('payModal'))closePayForm()});
 $('payProof').addEventListener('change',()=>{const f=$('payProof').files?.[0];$('proofSelected').textContent=f?'Nova foto selecionada: '+f.name+' ('+Math.round(f.size/1024)+' KB)':''});
-$('payForm').addEventListener('submit',async e=>{e.preventDefault();const x=data.find(t=>t.id===payId);if(!x)return;const date=$('payDate').value;
+/* O diário conserva a foto anterior até confirmar a baixa no banco principal.
+   Na próxima inicialização, uma baixa interrompida é reconciliada antes de liberar o painel. */
+const PAYMENT_JOURNAL='pending-payment';
+async function recoverPaymentJournal(st){
+ const journal=await dataOp('snapshots','readonly','get',PAYMENT_JOURNAL);if(!journal)return;
+ if(!st||!Array.isArray(st.items))throw Error('Não foi possível conferir a baixa interrompida.');
+ if(!st.items.some(x=>x.id===journal.recordId&&x.receipt?.operationId===journal.operationId))await applyReceiptBatch(journal.priorPhotos);
+ await dataOp('snapshots','readwrite','delete',PAYMENT_JOURNAL);
+}
+function paymentRecoveryBlocked(){storageBlocked=true;storageFailed(Error('A recuperação do comprovante está pendente.'));alert('A cópia anterior do comprovante foi preservada. Feche e reabra o painel para concluir a recuperação antes de editar.')}
+$('payForm').addEventListener('submit',async e=>{e.preventDefault();const x=data.find(t=>t.id===payId);if(!x||restoreBusy)return;const date=$('payDate').value;
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){alert('Informe a data do pagamento.');return}if(date>today()){alert('A data de pagamento não pode estar no futuro.');return}
- const f=$('payProof').files?.[0],btn=$('paySave');btn.disabled=true;const oldStatus=x.status,oldPaidAt=x.paidAt,oldReceipt=x.receipt;
- try{if(f){if(f.size>8*1024*1024)throw Error('Foto maior que 8 MB. Reduza a imagem antes de anexar.');
- if(!/^image\/(jpeg|png|webp)$/.test(f.type))throw Error('Escolha uma foto JPG, PNG ou WebP.');
- if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
- // Confirmar a gravação da foto ANTES da baixa financeira.
- await receiptPut({id:x.id,name:f.name,blob:f,savedAt:new Date().toISOString()});x.receipt={name:f.name,size:f.size,type:f.type,storedAt:new Date().toISOString()};
+ const f=$('payProof').files?.[0],btn=$('paySave');btn.disabled=true;restoreBusy=true;let old=null,journal=null,committed=false;
+ document.body.inert=true;
+ try{
+ if(f){if(f.size>8*1024*1024)throw Error('Foto maior que 8 MB. Reduza a imagem antes de anexar.');
+ if(!/^image\/(jpeg|png|webp)$/.test(f.type))throw Error('Escolha uma foto JPG, PNG ou WebP.');}
+ await waitForPendingSave();old=stateCopy();
+ if(f){if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
+ const operationId=crypto.randomUUID(),storedAt=new Date().toISOString();
+ const pending={id:PAYMENT_JOURNAL,recordId:x.id,operationId,priorPhotos:await snapshotReceipts([x.id])};
+ await dataOp('snapshots','readwrite','put',pending);journal=pending;
+ await receiptPut({id:x.id,name:f.name,blob:f,savedAt:storedAt});x.receipt={name:f.name,size:f.size,type:f.type,storedAt,operationId};
  }
- x.paidAt=date;x.status='paid';if(!save()){x.status=oldStatus;x.paidAt=oldPaidAt;x.receipt=oldReceipt;throw Error('O navegador não conseguiu salvar os dados. Não foi feita a baixa.');}closePayForm();render();refreshOverdueUI(false);toast('Pagamento baixado'+(f?' e comprovante guardado.':'.'));
- }catch(err){alert('Não foi possível concluir a baixa: '+err.message+'\nO pagamento permanece como antes.')}finally{btn.disabled=false}
+ x.paidAt=date;x.status='paid';await persistRestoreState();committed=true;
+ if(journal){try{await dataOp('snapshots','readwrite','delete',PAYMENT_JOURNAL)}catch(_){paymentRecoveryBlocked()}}
+ closePayForm();render();refreshOverdueUI(false);toast('Pagamento baixado'+(f?' e comprovante guardado.':'.'));
+ }catch(err){
+ if(!committed&&old){applyState(old);if(journal){try{await applyReceiptBatch(journal.priorPhotos);await dataOp('snapshots','readwrite','delete',PAYMENT_JOURNAL)}catch(_){paymentRecoveryBlocked()}}}
+ alert('Não foi possível concluir a baixa: '+err.message+(committed?' A baixa já foi gravada.':' O pagamento permanece como antes.'));
+ }finally{btn.disabled=false;document.body.inert=false;restoreBusy=false}
 });
 window.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('payModal').classList.contains('open'))closePayForm();else if($('overdueModal').classList.contains('open'))closeLateModal()}});
 
@@ -462,7 +482,15 @@ $('debts').addEventListener('click',e=>{const pd=e.target.closest('[data-paid]')
  if(ed)openForm(ed.dataset.edit)});
 $('fDate').addEventListener('change',()=>{if($('fDate').value){$('fMonth').value=$('fDate').value.slice(0,7)}});
 $('debtForm').onsubmit=e=>{e.preventDefault();const id=editingId||'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,6);const m=$('fMonth').value,dt=$('fDate').value||null,amount=Number($('fAmount').value);if(!m||!(amount>0)){toast('Informe mês e valor válido.');return}const oldItem=data.find(x=>x.id===id);const obj={...(oldItem||{}),id,name:$('fName').value.trim(),amount:Math.round(amount*100)/100,date:dt,month:m,category:$('fCategory').value,account:$('fAccount').value,status:$('fStatus').value,confidence:$('fConfidence').value,note:$('fNote').value.trim()};if(!obj.name){toast('Preencha a descrição.');return}if(dt&&dt.slice(0,7)!==m){toast('Mês de referência deve coincidir com a data; ou deixe a data vazia.');return}const idx=data.findIndex(x=>x.id===id);if(idx>=0)data[idx]=obj;else data.push(obj);save();closeForm();applyMonth(m);refreshOverdueUI(false);toast('Conta salva com sucesso.')};
-$('deleteRecord').onclick=()=>{if(!editingId)return;if(!confirm('Excluir definitivamente este lançamento do painel?'))return;const deletedId=editingId;data=data.filter(x=>x.id!==editingId);receiptDelete(deletedId).catch(()=>{});save();closeForm();render();refreshOverdueUI(false);toast('Lançamento excluído.')};
+$('deleteRecord').onclick=async()=>{if(!editingId||restoreBusy)return;if(!confirm('Excluir definitivamente este lançamento do painel?'))return;
+ const deletedId=editingId;let old=null,committed=false;restoreBusy=true;document.body.inert=true;
+ try{await waitForPendingSave();old=stateCopy();data=data.filter(x=>x.id!==deletedId);await persistRestoreState();committed=true;
+ // Só apague a foto depois da exclusão financeira confirmada. Falha aqui deixa a foto no aparelho.
+ try{await receiptDelete(deletedId)}catch(_){alert('O lançamento foi excluído, mas não foi possível remover o arquivo do comprovante deste aparelho.')}
+ closeForm();render();refreshOverdueUI(false);toast('Lançamento excluído.');
+ }catch(err){if(!committed&&old)applyState(old);alert('Não foi possível concluir a exclusão: '+err.message+(committed?' O lançamento já foi excluído.':' O lançamento e o comprovante foram mantidos.'))}
+ finally{document.body.inert=false;restoreBusy=false}
+};
 /* CSV: neutraliza fórmulas em campos textuais importados sem alterar valores numéricos. */
 function csvCell(value,numeric=false){let s=String(value??'');if(!(numeric&&/^[+-]?\d+(?:\.\d+)?$/.test(s))&&/^[\s\u0000-\u001f\u007f-\u009f]*[=+\-@]/u.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function download(name,content,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200)}
