@@ -48,4 +48,8 @@ jobs:
           FIN_TEST_ROOT=/tmp/fin-baseline-backup FIN_BASELINE=1 python tests/backup-photos.py
       - run: python tests/backup-photos.py
       - name: Reproduzir interrupção de restauração e undo v10.8
-        run: FIN_BASELINE=1 python tests/restore-crash.py
+        run: |
+          mkdir -p /tmp/fin-baseline-restore
+          git archive 7ffdcea788a3df1a9914f6d7756f0b5cad15fc57 index.html sw.js manifest.webmanifest icons | tar -x -C /tmp/fin-baseline-restore
+          FIN_TEST_ROOT=/tmp/fin-baseline-restore FIN_BASELINE=1 python tests/restore-crash.py
+      - run: python tests/restore-crash.py

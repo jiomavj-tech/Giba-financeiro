@@ -1,4 +1,4 @@
-const CACHE='giba-financeiro-public-v10.8';
+const CACHE='giba-financeiro-public-v10.9';
 const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png'];
 const base=new URL(self.registration.scope);
 const coreUrls=new Set(CORE.map(path=>new URL(path,base).href));
