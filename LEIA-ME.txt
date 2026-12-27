@@ -1,4 +1,8 @@
-GIBA Financeiro PWA — VERSÃO 10.2
+GIBA Financeiro PWA — VERSÃO 10.3
+
+NOVO NA 10.3
+- A informação de empregado e as observações documentais são separadas por ano de referência. Os campos legados são mantidos no último ano selecionado; revise-os. Outros anos começam sem confirmação.
+- Fontes oficiais da LC 238/2026: https://legis.senado.gov.br/norma/44276013/publicacao/44280206 (arts. 2º e 10: R$ 110 mil em 2027, R$ 140 mil a partir de 1º/01/2028; art. 3º: condição orçamentária); https://www.gov.br/memp/pt-br/assuntos/noticias/meis-e-pequenos-negocios-devem-ficar-atentos-aos-prazos-de-janeiro. Referências auxiliares, não declaração fiscal.
 
 NOVO NA 10.2
 - Restauração pede confirmação explícita para arquivos sem extrato, evita misturar dados antigos e aguarda a gravação permanente antes de anunciar sucesso.
