@@ -41,3 +41,5 @@ jobs:
           git archive 35bb2861ef8fccc0ef55a4f15af4620c6f5d51a4 index.html sw.js manifest.webmanifest icons | tar -x -C /tmp/fin-baseline-pay
           FIN_TEST_ROOT=/tmp/fin-baseline-pay FIN_BASELINE=1 python tests/payments.py
       - run: python tests/payments.py
+      - name: Reproduzir defeitos de backup v10.7
+        run: FIN_BASELINE=1 python tests/backup-photos.py
