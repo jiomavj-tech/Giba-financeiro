@@ -220,7 +220,7 @@
 <section class="card section"><div class="sec-head"><div><h2>Visão das dívidas (total)</h2><p>Despesas ainda não atribuídas a uma conta não foram presumidas como PJ ou PF.</p></div></div><div class="legend"><span><i style="background:#19aa8d"></i>Pago</span><span><i style="background:#e19e63"></i>Em aberto</span></div><div class="meter" role="img" id="meter" aria-label="Proporção de valores pagos e em aberto"><div class="paid" id="paidBar" style="width:0%"></div><div class="open" id="openBar" style="width:100%"></div></div><div class="row-pair"><span>Boletos e notas</span><b id="catBoletos">—</b></div><div class="row-pair"><span>Cartões (faturas integrais)</span><b id="catCartoes">—</b></div><div class="row-pair"><span>Empréstimos</span><b id="catLoans">—</b></div><div class="row-pair"><span>Outras contas</span><b id="catOther">—</b></div><div class="row-pair"><span>Compromissos futuros cadastrados</span><b id="remainingFuture">—</b></div><div class="row-pair"><span>Datas ou valores estimados</span><b id="uncertain">—</b></div><div class="sec-head" style="margin-top:23px;margin-bottom:5px"><div><h2 style="font-size:16px">Próximos 6 meses</h2><p>Toque no mês para abrir os detalhes.</p></div></div><div class="period-list" id="periodList"></div></section></div>
 <section class="card list-card"><div class="list-head"><div><h2>Contas e vencimentos</h2><p style="margin:4px 0 0;color:#7a8c9f;font-size:12px">Use “Editar” para atribuir cada dívida à conta pessoal ou empresarial. O filtro altera a lista, não a meta consolidada.</p></div><div class="filters"><select id="debtAccount" aria-label="Filtrar obrigações por conta"><option value="all">Todas as contas</option><option value="pj">Somente empresa</option><option value="pf">Somente pessoal</option><option value="unassigned">Conta a definir</option></select><button class="filter on" data-filter="all">Todos</button><button class="filter" data-filter="pending">Em aberto</button><button class="filter" data-filter="paid">Pagos</button><select id="category" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option><option>Boleto</option><option>Nota fiscal</option><option>Cartão</option><option>Empréstimo</option><option>Outros</option></select></div></div><div class="table-scroll"><table><thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th>Conta</th><th>Situação</th><th style="text-align:right">Valor</th><th style="text-align:right">Ações</th></tr></thead><tbody id="debts"></tbody></table></div><div class="bottom"><span id="tableSummary">—</span><span>As faturas incluem as compras detalhadas nas capturas. Não lance compras internas novamente.</span></div></section>
 
-<footer class="footer">GIBA Soluções · Painel financeiro offline v10.1 · <b>Os dados ficam neste dispositivo/navegador.</b> Exporte um backup periodicamente. Agenda Google não sincronizada automaticamente.</footer></main>
+<footer class="footer">GIBA Soluções · Painel financeiro offline v10.2 · <b>Os dados ficam neste dispositivo/navegador.</b> Exporte um backup periodicamente. Agenda Google não sincronizada automaticamente.</footer></main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><form class="panel" id="debtForm"><h2 id="modalTitle">Nova conta</h2><p>Cadastre uma obrigação ou edite um lançamento já existente.</p><div class="modal-grid"><label class="field wide">Descrição<input id="fName" required maxlength="160" placeholder="Ex.: Compra de materiais"></label><label class="field">Valor (R$)<input id="fAmount" type="number" step="0.01" min="0.01" required inputmode="decimal"></label><label class="field">Conta responsável<select id="fAccount"><option value="unassigned">A definir</option><option value="pj">Empresa</option><option value="pf">Pessoal</option></select></label><label class="field">Categoria<select id="fCategory"><option>Boleto</option><option>Nota fiscal</option><option>Cartão</option><option>Empréstimo</option><option>Outros</option></select></label><label class="field">Data do vencimento<input id="fDate" type="date"></label><label class="field">Mês de referência<input id="fMonth" type="month" required></label><label class="field">Situação<select id="fStatus"><option value="pending">Em aberto</option><option value="paid">Pago</option></select></label><label class="field">Tipo de data<select id="fConfidence"><option value="confirmed">Confirmada</option><option value="estimate">Estimada / confirmar</option></select></label><label class="field wide">Observações<textarea id="fNote" rows="3" placeholder="Número do documento, detalhes, etc."></textarea></label></div><div class="modal-buttons"><button type="button" class="btn danger" id="deleteRecord" hidden>Excluir</button><span style="flex:1"></span><button type="button" class="btn light" id="cancel">Cancelar</button><button type="submit" class="btn primary">Salvar conta</button></div></form></div>
 <div class="modal overdue-modal" id="overdueModal" role="dialog" aria-modal="true" aria-labelledby="overdueTitle" aria-describedby="overdueIntro">
  <div class="panel"><h2 id="overdueTitle">⚠ Pagamentos vencidos em aberto</h2><p id="overdueIntro">Atenção: há contas com vencimento anterior a hoje ainda sem baixa no painel. Confirme o pagamento ou anexe uma foto.</p>
@@ -342,7 +342,7 @@ const RECEIPT_DB='giba-financeiro-comprovantes-v1';let receiptDbPromise=null;
 function receiptDB(){if(!('indexedDB' in window))return Promise.reject(Error('O navegador não permite armazenar comprovantes.'));
  if(!receiptDbPromise)receiptDbPromise=new Promise((resolve,reject)=>{const rq=indexedDB.open(RECEIPT_DB,1);rq.onupgradeneeded=()=>{if(!rq.result.objectStoreNames.contains('receipts'))rq.result.createObjectStore('receipts',{keyPath:'id'})};rq.onsuccess=()=>resolve(rq.result);rq.onerror=()=>reject(rq.error||Error('Falha na abertura do banco de comprovantes'));}).catch(e=>{receiptDbPromise=null;throw e});return receiptDbPromise;
 }
-async function receiptOp(mode,verb,obj){const db=await receiptDB();return new Promise((resolve,reject)=>{const tx=db.transaction('receipts',mode),os=tx.objectStore('receipts');const req=os[verb](obj);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('Falha ao guardar comprovante'));tx.onabort=()=>reject(tx.error||Error('Falha no armazenamento'));});}
+async function receiptOp(mode,verb,obj){const db=await receiptDB();return new Promise((resolve,reject)=>{const tx=db.transaction('receipts',mode),os=tx.objectStore('receipts');let result;const req=os[verb](obj);req.onsuccess=()=>{result=req.result};req.onerror=()=>reject(req.error||Error('Falha ao guardar comprovante'));tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(tx.error||Error('Falha no armazenamento'));});}
 function receiptGet(id){return receiptOp('readonly','get',id)}
 function receiptPut(item){return receiptOp('readwrite','put',item)}
 function receiptDelete(id){return receiptOp('readwrite','delete',id)}
@@ -479,22 +479,45 @@ function exportFullBackup(){openBackupModal()}
 $('backupSave').onclick=()=>runBackup(false);$('backupShare').onclick=()=>runBackup(true);$('backupCancel').onclick=()=>$('backupModal').classList.remove('open');
 $('exportBackup').onclick=exportFullBackup;
 $('exportCsv').onclick=()=>{const cols=['date','month','name','category','account','amount','status','confidence','note'];download('Giba_Financeiro_Lancamentos_'+today()+'.csv','\ufeff'+[cols.join(';'),...data.map(x=>cols.map(k=>csvCell(x[k],k==='amount')).join(';'))].join('\r\n'),'text/csv;charset=utf-8')};
-$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{
+/* Restauração: confirma a gravação de cada banco antes de declarar sucesso.
+   Uma cópia prévia dos comprovantes tocados permite desfazer colisões de IDs.
+   Os dois bancos têm transações separadas: a cópia permanece até o aceite explícito. */
+let restoreBusy=false;
+async function waitForPendingSave(){while(idbWriting)await new Promise(r=>setTimeout(r,20));if(!idbLoaded||storageBlocked||!idbHealthy)throw Error('O armazenamento ainda não está disponível. Faça backup e tente novamente.')}
+function stateCopy(){return structuredClone({items:data,bankSeed,prefs})}
+async function persistRestoreState(){const savedAt=new Date().toISOString(),st=structuredClone({id:'state',version:2,savedAt,items:data,bankSeed,prefs});
+ await dataOp('kv','readwrite','put',st);
+ try{const json=JSON.stringify(st);if(json.length>LS_MAX)throw Error('cópia grande');localStorage.setItem(KEY,json);localStorage.removeItem(IDB_FLAG);lsMirror=true}catch(_){lsMirror=false;try{localStorage.setItem(IDB_FLAG,'1')}catch(_){}}
+ idbHealthy=true;storageOk();
+}
+async function snapshotReceipts(ids){const out=[];for(const id of ids)out.push({id,item:(await receiptGet(id))||null});return out}
+async function applyReceiptBatch(changes){if(!changes.length)return;const db=await receiptDB();await new Promise((resolve,reject)=>{const tx=db.transaction('receipts','readwrite'),os=tx.objectStore('receipts');for(const c of changes){if(c.item)os.put(c.item);else os.delete(c.id)}tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error||Error('Gravação dos comprovantes cancelada'));tx.onerror=()=>reject(tx.error||Error('Falha ao gravar comprovantes'))})}
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files?.[0];if(!f||restoreBusy)return;restoreBusy=true;let locked=false,snap=null,receiptsTouched=false;try{
  let json=JSON.parse(await f.text());
  if(json&&json.format===ENC_FORMAT){const pw=await askPassword();if(pw===null)return;json=JSON.parse(await decryptBackup(json,pw));}
- if(!Array.isArray(json.items)||json.items.some(x=>!x.id||!x.name||!Number.isFinite(Number(x.amount))||!x.month))throw Error('Arquivo inválido.');
- const receipts=Array.isArray(json.receipts)?json.receipts:[];
- if(receipts.length>300||receipts.some(r=>!r.id||!r.dataUrl||r.dataUrl.length>12000000||!/^data:image\/(jpeg|png|webp);base64,/.test(r.dataUrl)))throw Error('Backup contém comprovante inválido ou grande demais.');
+ if(!json||!Array.isArray(json.items)||json.items.some(x=>!x||!x.id||!x.name||!Number.isFinite(Number(x.amount))||!x.month)||new Set(json.items.map(x=>x.id)).size!==json.items.length)throw Error('Arquivo inválido ou com IDs de lançamentos repetidos.');
+ if(json.bankSeed!==undefined&&!Array.isArray(json.bankSeed))throw Error('Extrato do backup inválido.');
+ const receipts=Array.isArray(json.receipts)?json.receipts:[],ids=new Set(json.items.map(x=>x.id));
+ if(receipts.length>300||new Set(receipts.map(r=>r.id)).size!==receipts.length||receipts.some(r=>!r||!ids.has(r.id)||!r.dataUrl||r.dataUrl.length>12000000||!/^data:image\/(jpeg|png|webp);base64,/.test(r.dataUrl)))throw Error('Backup contém comprovante inválido ou grande demais.');
  const attachedCount=data.filter(x=>x.receipt).length;
- if(!confirm('Restaurar backup e SUBSTITUIR os lançamentos atuais?\n\nO app guarda uma cópia de como está agora, para você poder voltar.'+(attachedCount?'\n\nAtenção: há '+attachedCount+' comprovante(s) neste aparelho. Exporte antes um backup completo para não perdê-los.':'')))return;
- // V10: cópia do estado atual antes de substituir
- if(data.length||bankSeed.length){try{await dataOp('snapshots','readwrite','put',{id:'before-restore',savedAt:new Date().toISOString(),items:data,bankSeed,prefs});}catch(err){if(!confirm('Não consegui guardar a cópia de segurança ('+err.message+'). Restaurar mesmo assim? Sem a cópia, não dá para voltar.'))return;}}
- // Guardar comprovantes importados antes de alterar o estado financeiro
- for(const r of receipts){const b=dataURLBlob(r.dataUrl);await receiptPut({id:r.id,name:r.name||'Comprovante',blob:b,savedAt:new Date().toISOString()});}
- data=json.items; if(Array.isArray(json.bankSeed)){bankSeed=json.bankSeed;ensureTxIds();} data.forEach(x=>{if(!['pf','pj','unassigned'].includes(x.account))x.account=String(x.id||'').startsWith('loan-')?'pf':'unassigned';});
- prefs={...defaultPrefs(),...(json.prefs||{})};if(!prefs.bankOverrides||typeof prefs.bankOverrides!=='object')prefs.bankOverrides={};if(!prefs.bankDebitOverrides||typeof prefs.bankDebitOverrides!=='object'||Array.isArray(prefs.bankDebitOverrides))prefs.bankDebitOverrides={};normalizeClassPrefs();
- save();writePrefs();render();renderBank();renderMEI();renderClassCenter();lateDismissed=false;refreshOverdueUI(true);refreshBackupUI();refreshUndoUI(true);toast('Backup restaurado com sucesso.');
- }catch(err){alert('Não foi possível importar o backup: '+err.message)}finally{e.target.value=''}};
+ if(!confirm('Restaurar backup e SUBSTITUIR os lançamentos atuais?\n\nO app guarda uma cópia de como está agora, para você poder voltar.'+(json.bankSeed===undefined?'\n\nEste arquivo antigo não contém extrato bancário: o extrato local será substituído por uma lista vazia.':'')+(attachedCount?'\n\nHá '+attachedCount+' comprovante(s) neste aparelho. Exporte antes um backup completo.':'')))return;
+ document.body.inert=true;locked=true;await waitForPendingSave();
+ if(await dataOp('snapshots','readonly','get','before-restore'))throw Error('Já há uma restauração pendente. Use “Voltar como estava” ou “Está certo” antes de restaurar outra.');
+ const incoming=new Map(receipts.map(r=>[r.id,{id:r.id,name:r.name||'Comprovante',blob:dataURLBlob(r.dataUrl),savedAt:new Date().toISOString()}]));
+ const touched=[...new Set([...incoming.keys(),...json.items.filter(x=>x.receipt).map(x=>x.id)])];
+ const priorPhotos=await snapshotReceipts(touched);
+ const old=stateCopy();
+ const candidate={id:'before-restore',savedAt:new Date().toISOString(),...old,priorPhotos};
+ await dataOp('snapshots','readwrite','put',candidate);snap=candidate;
+ await applyReceiptBatch(touched.map(id=>({id,item:incoming.get(id)||null})));receiptsTouched=true;
+ applyState({items:json.items,bankSeed:json.bankSeed||[],prefs:json.prefs});
+ await persistRestoreState();snap=null;lateDismissed=false;renderAll();refreshUndoUI(true);toast('Backup restaurado com sucesso.');
+ }catch(err){
+  if(snap){applyState(snap);if(receiptsTouched){try{await applyReceiptBatch(snap.priorPhotos)}catch(_){alert('Não consegui restaurar os comprovantes anteriores; a cópia ficou guardada. Use Voltar como estava.')}}renderAll();refreshUndoUI(true)}
+  alert('Não foi possível concluir a restauração: '+err.message);
+ }finally{if(locked)document.body.inert=false;restoreBusy=false;e.target.value=''}};
+
 
 
 /* Nomes privados definidos no JSON importado, nunca no código publicado. */
@@ -1009,16 +1032,21 @@ $('backupNow').onclick=()=>exportFullBackup();
 $('storageBackupNow').onclick=()=>exportFullBackup();
 /* V10: voltar como estava antes de restaurar um backup */
 let undoAvailable=false;
-async function refreshUndoUI(justRestored=false){let snap=null;try{snap=await dataOp('snapshots','readonly','get','before-restore')}catch(_){}undoAvailable=!!snap;
- if(snap){const d=new Date(snap.savedAt);$('undoStripDesc').textContent='Guardei uma cópia de como estava antes ('+(snap.items.length+snap.bankSeed.length)+' lançamento(s), '+(isNaN(+d)?'':d.toLocaleString('pt-BR'))+'). Se restaurou o arquivo errado, dá para voltar.'}
- $('undoStrip').classList.toggle('show',!!snap&&(justRestored||$('undoStrip').classList.contains('show')));}
-$('undoRestore').onclick=async()=>{let snap=null;try{snap=await dataOp('snapshots','readonly','get','before-restore')}catch(e){alert('Não consegui ler a cópia: '+e.message);return}
- if(!snap){alert('Não há cópia guardada.');return}
- if(!confirm('Voltar os dados para como estavam antes de restaurar o backup?'))return;
- applyState(snap);if(!save()){alert('Não consegui salvar. Nada foi alterado no aparelho.');return}
- try{await dataOp('snapshots','readwrite','delete','before-restore')}catch(_){}
- lateDismissed=false;renderAll();$('undoStrip').classList.remove('show');toast('Dados voltaram para como estavam antes.');};
-$('undoDismiss').onclick=async()=>{$('undoStrip').classList.remove('show');try{await dataOp('snapshots','readwrite','delete','before-restore')}catch(_){}};
+async function refreshUndoUI(){let snap=null;try{snap=await dataOp('snapshots','readonly','get','before-restore')}catch(_){}undoAvailable=!!snap;
+ if(snap){const d=new Date(snap.savedAt);$('undoStripDesc').textContent='Cópia anterior: '+(snap.items.length+snap.bankSeed.length)+' lançamento(s), '+(isNaN(+d)?'':d.toLocaleString('pt-BR'))+'. '+(Array.isArray(snap.priorPhotos)?'Inclui os comprovantes que a restauração substituiu.':'Cópia antiga: não inclui versões anteriores de comprovantes.')}
+ $('undoStrip').classList.toggle('show',!!snap);}
+$('undoRestore').onclick=async()=>{if(restoreBusy)return;restoreBusy=true;let locked=false,old=null,currentPhotos=null,changed=false;try{
+ const snap=await dataOp('snapshots','readonly','get','before-restore');if(!snap)throw Error('Não há cópia guardada.');
+ if(!confirm('Voltar para como estava antes de restaurar? As mudanças feitas depois da restauração serão substituídas.'+(Array.isArray(snap.priorPhotos)?'':' Esta cópia antiga não contém versões anteriores das fotos.')))return;
+ document.body.inert=true;locked=true;await waitForPendingSave();old=stateCopy();
+ if(Array.isArray(snap.priorPhotos)){currentPhotos=await snapshotReceipts(snap.priorPhotos.map(c=>c.id));await applyReceiptBatch(snap.priorPhotos);changed=true}
+ applyState(snap);await persistRestoreState();old=null;
+ try{await dataOp('snapshots','readwrite','delete','before-restore')}catch(_){alert('Dados restaurados, mas não consegui excluir a cópia anterior.')}
+ lateDismissed=false;renderAll();refreshUndoUI();toast('Dados voltaram para como estavam antes.');
+ }catch(e){if(old){applyState(old);if(changed){try{await applyReceiptBatch(currentPhotos)}catch(_){alert('Os comprovantes precisam ser conferidos; a cópia ainda está guardada.')}}renderAll()}alert('Não consegui concluir: '+e.message);}
+ finally{if(locked)document.body.inert=false;restoreBusy=false}};
+$('undoDismiss').onclick=async()=>{if(restoreBusy)return;try{await dataOp('snapshots','readwrite','delete','before-restore');refreshUndoUI()}catch(e){alert('Não consegui confirmar a restauração: '+e.message)}};
+
 
 
 $('monthPick').value=month;writePrefs();render();renderBank();renderMEI();renderClassCenter();
@@ -1026,7 +1054,7 @@ $('monthPick').value=month;writePrefs();render();renderBank();renderMEI();render
 refreshOverdueUI(true);
 window.addEventListener('pageshow',event=>{if(event.persisted){lateDismissed=false;refreshOverdueUI(true)}});
 if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
-loadFromIdb();
+loadFromIdb().then(refreshUndoUI);
 refreshBackupUI();
 
 // Instalação progressiva, sem bloquear funções do painel e sem rede externa

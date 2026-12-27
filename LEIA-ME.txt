@@ -1,4 +1,9 @@
-GIBA Financeiro PWA — VERSÃO 10.1
+GIBA Financeiro PWA — VERSÃO 10.2
+
+NOVO NA 10.2
+- Restauração pede confirmação explícita para arquivos sem extrato, evita misturar dados antigos e aguarda a gravação permanente antes de anunciar sucesso.
+- O botão de desfazer continua disponível após fechar/reabrir. A cópia anterior inclui comprovantes substituídos nesta restauração; cópias antigas não recuperam fotos sobrescritas antes desta versão.
+- A gravação das fotos e dos dados usa bancos locais separados; em caso de falha, a cópia fica disponível para desfazer. Exporte um backup privado completo antes de atualizar ou restaurar.
 
 NOVO NA 10.1
 - Exportação CSV protege campos de texto importados contra execução involuntária de fórmulas em planilhas; valores monetários permanecem numéricos.
