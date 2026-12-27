@@ -18,7 +18,7 @@ with sync_playwright() as p:
   expect(pg.locator('.footer')).to_contain_text('v10.1')
   assert pg.evaluate('data.length===0 && bankSeed.length===0')
   # Constrói dados sintéticos sem acessar backups ou movimentações reais.
-  pg.evaluate("""()=>{data=[{id:'teste-a',name:'=1+1',amount:-42.5,month:'2026-12',date:'2026-12-02',status:'pending',account:'pj',category:'Teste'}];bankSeed=[];save();}""")
+  pg.evaluate("""()=>{data=[{id:'teste-a',name:'=1+1',amount:-42.5,month:'2026-12',date:'2026-12-02',status:'paid',account:'pj',category:'Teste'}];bankSeed=[];save();}""")
   pg.wait_for_function('!idbWriting')
   pg.reload(wait_until='load');pg.wait_for_function('idbLoaded')
   assert pg.evaluate('data[0].id')=='teste-a'
