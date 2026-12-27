@@ -113,6 +113,7 @@
 .ofx-modal{z-index:80}.ofx-modal .panel{width:min(640px,100%)}.ofx-info{border:1px solid #e1eaf0;background:#f7fafb;border-radius:11px;padding:11px 13px;font-size:12px;color:#466176;display:grid;gap:4px;margin-bottom:12px}.ofx-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.ofx-count{border:1px solid #e0e9ef;border-radius:10px;padding:10px 12px}.ofx-count small{display:block;font-size:11px;color:#677d90}.ofx-count strong{font-size:20px}.ofx-count.good{background:#ecf9f5;border-color:#b6e8d9}.ofx-count.warn{background:#fff7e9;border-color:#f1dda9}.ofx-list{max-height:170px;overflow:auto;border:1px solid #e4ebf0;border-radius:10px;padding:6px 10px;font-size:11px}.ofx-list div{padding:6px 0;border-bottom:1px solid #eef2f5}.ofx-list div:last-child{border-bottom:0}
 @media(max-width:600px){.backup-strip .btn{width:100%}}
 /* V10: aviso de falha ao salvar, backup com senha, desfazer restauração */
+.save-progress{margin:0 0 16px;padding:12px 15px;border:1px solid #b9d5ee;border-radius:12px;background:#edf6ff;color:#234a70;font-weight:700}.save-progress[hidden]{display:none}
 .storage-strip{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:2px solid #c0392b;background:#fdecea;border-radius:15px;padding:15px 19px;margin:0 0 16px}.storage-strip.show{display:flex}.storage-strip strong{display:block;color:#9b1c1c;font-size:15px}.storage-strip p{margin:5px 0 0;color:#7a2a2a;font-size:12px}
 .undo-strip{display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #e2d3a4;background:#fffaeb;border-radius:15px;padding:13px 17px;margin:0 0 16px}.undo-strip.show{display:flex}.undo-strip strong{display:block;color:#6d5514;font-size:14px}.undo-strip p{margin:4px 0 0;color:#7a6a3a;font-size:12px}
 .pw-modal{z-index:90}.pw-modal .panel{width:min(480px,100%)}.pw-modal .field{margin:10px 0}.pw-modal .hint{font-size:12px;color:#5b7285;margin:6px 0}
@@ -127,6 +128,7 @@
 </section>
 <section class="late-strip" id="lateStrip" role="status" aria-live="polite"><div><strong id="lateStripTitle">Contas vencidas em aberto</strong><p id="lateStripDesc">Revise suas pendências de todos os meses.</p></div><button class="btn danger" id="openLateList" type="button">Ver pendências e baixar</button></section>
 <section class="storage-strip" id="storageStrip" role="alert"><div><strong id="storageStripTitle">O aplicativo não conseguiu salvar neste aparelho</strong><p id="storageStripDesc">As últimas mudanças podem se perder se você fechar o app. Faça um backup agora.</p></div><button class="btn danger" id="storageBackupNow" type="button">↓ Fazer backup agora</button></section>
+<section class="save-progress" id="saveProgress" role="status" aria-live="polite" hidden>Gravando alterações neste aparelho. Aguarde antes de fechar.</section>
 <section class="undo-strip" id="undoStrip" role="status"><div><strong>Backup restaurado</strong><p id="undoStripDesc">Guardei uma cópia de como estava antes. Se restaurou o arquivo errado, dá para voltar.</p></div><button class="btn light" id="undoRestore" type="button">↶ Voltar como estava</button><button class="btn light" id="undoDismiss" type="button">Está certo</button></section>
 <section class="backup-strip" id="backupStrip" role="status"><div><strong id="backupStripTitle">Faça um backup</strong><p id="backupStripDesc"></p></div><button class="btn primary" id="backupNow" type="button">↓ Fazer backup agora</button></section>
 <div id="pwaInstallGuide" class="card" style="background:#eff9f7;border:1px solid #cbe4df;padding:14px 16px;margin-bottom:15px;display:none">
@@ -220,7 +222,7 @@
 <section class="card section"><div class="sec-head"><div><h2>Visão das dívidas (total)</h2><p>Despesas ainda não atribuídas a uma conta não foram presumidas como PJ ou PF.</p></div></div><div class="legend"><span><i style="background:#19aa8d"></i>Pago</span><span><i style="background:#e19e63"></i>Em aberto</span></div><div class="meter" role="img" id="meter" aria-label="Proporção de valores pagos e em aberto"><div class="paid" id="paidBar" style="width:0%"></div><div class="open" id="openBar" style="width:100%"></div></div><div class="row-pair"><span>Boletos e notas</span><b id="catBoletos">—</b></div><div class="row-pair"><span>Cartões (faturas integrais)</span><b id="catCartoes">—</b></div><div class="row-pair"><span>Empréstimos</span><b id="catLoans">—</b></div><div class="row-pair"><span>Outras contas</span><b id="catOther">—</b></div><div class="row-pair"><span>Compromissos futuros cadastrados</span><b id="remainingFuture">—</b></div><div class="row-pair"><span>Datas ou valores estimados</span><b id="uncertain">—</b></div><div class="sec-head" style="margin-top:23px;margin-bottom:5px"><div><h2 style="font-size:16px">Próximos 6 meses</h2><p>Toque no mês para abrir os detalhes.</p></div></div><div class="period-list" id="periodList"></div></section></div>
 <section class="card list-card"><div class="list-head"><div><h2>Contas e vencimentos</h2><p style="margin:4px 0 0;color:#7a8c9f;font-size:12px">Use “Editar” para atribuir cada dívida à conta pessoal ou empresarial. O filtro altera a lista, não a meta consolidada.</p></div><div class="filters"><select id="debtAccount" aria-label="Filtrar obrigações por conta"><option value="all">Todas as contas</option><option value="pj">Somente empresa</option><option value="pf">Somente pessoal</option><option value="unassigned">Conta a definir</option></select><button class="filter on" data-filter="all">Todos</button><button class="filter" data-filter="pending">Em aberto</button><button class="filter" data-filter="paid">Pagos</button><select id="category" aria-label="Filtrar categoria"><option value="all">Todas as categorias</option><option>Boleto</option><option>Nota fiscal</option><option>Cartão</option><option>Empréstimo</option><option>Outros</option></select></div></div><div class="table-scroll"><table><thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th>Conta</th><th>Situação</th><th style="text-align:right">Valor</th><th style="text-align:right">Ações</th></tr></thead><tbody id="debts"></tbody></table></div><div class="bottom"><span id="tableSummary">—</span><span>As faturas incluem as compras detalhadas nas capturas. Não lance compras internas novamente.</span></div></section>
 
-<footer class="footer">GIBA Soluções · Painel financeiro offline v10.5 · <b>Os dados ficam neste dispositivo/navegador.</b> Exporte um backup periodicamente. Agenda Google não sincronizada automaticamente.</footer></main>
+<footer class="footer">GIBA Soluções · Painel financeiro offline v10.6 · <b>Os dados ficam neste dispositivo/navegador.</b> Exporte um backup periodicamente. Agenda Google não sincronizada automaticamente.</footer></main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><form class="panel" id="debtForm"><h2 id="modalTitle">Nova conta</h2><p>Cadastre uma obrigação ou edite um lançamento já existente.</p><div class="modal-grid"><label class="field wide">Descrição<input id="fName" required maxlength="160" placeholder="Ex.: Compra de materiais"></label><label class="field">Valor (R$)<input id="fAmount" type="number" step="0.01" min="0.01" required inputmode="decimal"></label><label class="field">Conta responsável<select id="fAccount"><option value="unassigned">A definir</option><option value="pj">Empresa</option><option value="pf">Pessoal</option></select></label><label class="field">Categoria<select id="fCategory"><option>Boleto</option><option>Nota fiscal</option><option>Cartão</option><option>Empréstimo</option><option>Outros</option></select></label><label class="field">Data do vencimento<input id="fDate" type="date"></label><label class="field">Mês de referência<input id="fMonth" type="month" required></label><label class="field">Situação<select id="fStatus"><option value="pending">Em aberto</option><option value="paid">Pago</option></select></label><label class="field">Tipo de data<select id="fConfidence"><option value="confirmed">Confirmada</option><option value="estimate">Estimada / confirmar</option></select></label><label class="field wide">Observações<textarea id="fNote" rows="3" placeholder="Número do documento, detalhes, etc."></textarea></label></div><div class="modal-buttons"><button type="button" class="btn danger" id="deleteRecord" hidden>Excluir</button><span style="flex:1"></span><button type="button" class="btn light" id="cancel">Cancelar</button><button type="submit" class="btn primary">Salvar conta</button></div></form></div>
 <div class="modal overdue-modal" id="overdueModal" role="dialog" aria-modal="true" aria-labelledby="overdueTitle" aria-describedby="overdueIntro">
  <div class="panel"><h2 id="overdueTitle">⚠ Pagamentos vencidos em aberto</h2><p id="overdueIntro">Atenção: há contas com vencimento anterior a hoje ainda sem baixa no painel. Confirme o pagamento ou anexe uma foto.</p>
@@ -311,20 +313,33 @@ let dataDbPromise=null,idbHealthy=('indexedDB' in window),idbLoaded=false,lsMirr
 function dataDB(){if(!('indexedDB' in window))return Promise.reject(Error('O navegador não tem IndexedDB.'));
  if(!dataDbPromise)dataDbPromise=new Promise((resolve,reject)=>{const rq=indexedDB.open(DATA_DB,1);rq.onupgradeneeded=()=>{const db=rq.result;if(!db.objectStoreNames.contains('kv'))db.createObjectStore('kv',{keyPath:'id'});if(!db.objectStoreNames.contains('snapshots'))db.createObjectStore('snapshots',{keyPath:'id'});};rq.onsuccess=()=>resolve(rq.result);rq.onerror=()=>reject(rq.error||Error('Falha ao abrir o banco de dados'));rq.onblocked=()=>reject(Error('Banco de dados bloqueado por outra aba do app'));}).catch(e=>{dataDbPromise=null;throw e});return dataDbPromise;}
 async function dataOp(store,mode,verb,arg){const db=await dataDB();return new Promise((resolve,reject)=>{const tx=db.transaction(store,mode),os=tx.objectStore(store);let out;const rq=os[verb](arg);rq.onsuccess=()=>{out=rq.result};rq.onerror=()=>reject(rq.error||Error('Falha no banco de dados'));tx.oncomplete=()=>resolve(out);tx.onabort=()=>reject(tx.error||Error('Gravação cancelada (espaço cheio?)'));});}
-let idbWriting=false,idbPending=null;
-function queueIdbSave(state){idbPending=state;if(idbWriting)return;idbWriting=true;(async()=>{while(idbPending){const st=idbPending;idbPending=null;try{await dataOp('kv','readwrite','put',st);idbHealthy=true;if(!lsMirror){try{localStorage.setItem(IDB_FLAG,'1')}catch(_){}}}catch(e){idbHealthy=false;if(!lsMirror)storageFailed(e)}}idbWriting=false;})();}
+let idbWriting=false,idbPending=null,savePendingOnly=false,saveFailedUnpersisted=false;
+function showSaveProgress(pending){savePendingOnly=pending;$('saveProgress').hidden=!pending}
+function queueIdbSave(state,mirrorOk){
+ // Snapshot imutável: uma edição seguinte não pode modificar a gravação em andamento.
+ idbPending={state:structuredClone(state),mirrorOk};if(idbWriting)return;idbWriting=true;
+ (async()=>{while(idbPending){const entry=idbPending;idbPending=null;
+  try{await dataOp('kv','readwrite','put',entry.state);idbHealthy=true;
+   if(!lsMirror){try{localStorage.setItem(IDB_FLAG,'1')}catch(_){}}
+   if(!idbPending){const notify=savePendingOnly;showSaveProgress(false);saveFailedUnpersisted=false;storageOk();if(notify)toast('Alterações gravadas neste aparelho.')}
+  }catch(e){idbHealthy=false;if(!idbPending){showSaveProgress(false);saveFailedUnpersisted=!entry.mirrorOk;if(saveFailedUnpersisted){storageFailed(e);toast('Alterações ainda não gravadas. Faça backup antes de fechar.')}}}
+ }idbWriting=false;})();
+}
 function storageFailed(err){const strip=$('storageStrip');if(strip)strip.classList.add('show');
  if(storageBlocked){$('storageStripTitle').textContent='Não consegui ler os dados guardados neste aparelho';$('storageStripDesc').textContent='Para não apagar nada, o app não vai salvar mudanças agora. Feche e abra o app de novo. Se continuar, restaure o seu último backup.';}
  $('baselineWarning').textContent='Este navegador não permitiu salvar os dados. Faça um backup agora para não perder as alterações.';
  if(!storageAlerted){storageAlerted=true;setTimeout(()=>alert('ATENÇÃO: o aplicativo não conseguiu salvar neste aparelho'+(err?.message?' ('+err.message+')':'')+'.\n\nFaça um backup agora para não perder as últimas mudanças.'),50);}}
 function storageOk(){const strip=$('storageStrip');if(strip&&!storageBlocked)strip.classList.remove('show')}
 function save(){
- if(storageBlocked){storageFailed();return false}
- if(!idbLoaded&&!lsMirror){toast('Ainda carregando seus dados. Tente de novo em um instante.');return false}
- const savedAt=new Date().toISOString();let lsOk=false;
+ if(storageBlocked){saveFailedUnpersisted=true;storageFailed();return false}
+ if(!idbLoaded){toast('Ainda carregando seus dados. Tente de novo em um instante.');return false}
+ const savedAt=new Date().toISOString();let lsOk=false,queued=false;
  if(lsMirror){try{const json=JSON.stringify({version:2,savedAt,items:data,bankSeed,prefs});if(json.length>LS_MAX)throw Error('dados grandes demais para a cópia rápida');localStorage.setItem(KEY,json);lsOk=true}catch(e){lsMirror=false}}
- if(idbHealthy)queueIdbSave({id:'state',version:2,savedAt,items:data,bankSeed,prefs});
- const ok=lsOk||idbHealthy;if(ok)storageOk();else storageFailed();return ok}
+ if(idbHealthy){try{queueIdbSave({id:'state',version:2,savedAt,items:data,bankSeed,prefs},lsOk);queued=true}catch(e){idbHealthy=false}}
+ if(lsOk){showSaveProgress(false);saveFailedUnpersisted=false;storageOk();return true}
+ if(queued){showSaveProgress(true);saveFailedUnpersisted=false;return true}
+ showSaveProgress(false);saveFailedUnpersisted=true;storageFailed();return false
+}
 function applyState(st){data=Array.isArray(st.items)?st.items:[];bankSeed=Array.isArray(st.bankSeed)?st.bankSeed:[];
  data.forEach(x=>{if(!['pf','pj','unassigned'].includes(x.account))x.account=String(x.id||'').startsWith('loan-')?'pf':'unassigned';});
  prefs={...defaultPrefs(),...(st.prefs||{})};if(!prefs.bankOverrides||typeof prefs.bankOverrides!=='object'||Array.isArray(prefs.bankOverrides))prefs.bankOverrides={};if(!prefs.bankDebitOverrides||typeof prefs.bankDebitOverrides!=='object'||Array.isArray(prefs.bankDebitOverrides))prefs.bankDebitOverrides={};normalizeClassPrefs();ensureTxIds();}
@@ -333,9 +348,14 @@ async function loadFromIdb(){
  const flag=(()=>{try{return localStorage.getItem(IDB_FLAG)==='1'}catch(_){return false}})();if(flag)lsMirror=false;
  if(!idbHealthy){idbLoaded=true;if(flag){storageBlocked=true;storageFailed(Error('IndexedDB indisponível'))}return}
  try{const st=await dataOp('kv','readonly','get','state');const lsAt=persisted?.savedAt||'';idbLoaded=true;
-  if(st&&Array.isArray(st.items)&&(st.savedAt||'')>lsAt){applyState(st);renderAll();}
-  else if(!st&&(data.length||bankSeed.length))save(); // primeira abertura da v10: copia os dados para o IndexedDB
- }catch(e){idbHealthy=false;idbLoaded=true;if(flag){storageBlocked=true}storageFailed(e)}}
+  // O marcador significa que o IndexedDB contém dados que não cabem na cópia local.
+  // Nunca substitua um banco ausente ou ilegível por uma cópia que pode estar incompleta.
+  if(flag&&(!st||!Array.isArray(st.items)))throw Error('O banco principal está ausente ou ilegível; a cópia local pode ser antiga.');
+  if(st&&!Array.isArray(st.items))throw Error('O banco principal está ilegível.');
+  if(st&&(flag||(st.savedAt||'')>lsAt)){applyState(st);renderAll();}
+  else if((!st&&(persisted||data.length||bankSeed.length))||(st&&lsAt>(st.savedAt||'')))save();
+ }catch(e){idbHealthy=false;idbLoaded=true;storageBlocked=true;storageFailed(e)}
+}
 
 /* Comprovantes privados (IndexedDB). Não há envio à rede. */
 const RECEIPT_DB='giba-financeiro-comprovantes-v1';let receiptDbPromise=null;
@@ -403,7 +423,7 @@ function num(v){const n=Number(v);return Number.isFinite(n)&&n>=0?n:0}
 function itemMonth(x){return x.month||x.date?.slice(0,7)||''}
 function findMonth(){return data.filter(x=>itemMonth(x)===month)}
 function sum(xs){return Math.round(xs.reduce((a,x)=>a+num(x.amount)*100,0))/100}
-function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(window.__toast);window.__toast=setTimeout(()=>e.style.display='none',2800)}
+function toast(t){const e=$('toast');e.textContent=savePendingOnly?'Gravando alterações neste aparelho…':saveFailedUnpersisted?'Alterações ainda não gravadas. Faça backup antes de fechar.':t;e.style.display='block';clearTimeout(window.__toast);window.__toast=setTimeout(()=>e.style.display='none',2800)}
 function recoverStartMonth(){return /^\d{4}-\d{2}$/.test(prefs.recoverStart||'')?prefs.recoverStart:'2026-11'}
 function goalMetrics(list){const debts=sum(list);const fuelMonth=num(prefs.fuelWeekly)*52/12;const lunchMonth=num(prefs.lunchDaily)*num(prefs.days);const fieldCosts=fuelMonth+lunchMonth;const otherFixed=num(prefs.personal)+num(prefs.business)+num(prefs.extra);const recoverMonthCount=Math.max(1,Math.floor(num(prefs.recoverMonths)||6));const recoverAmount=num(prefs.recoverBalance)/recoverMonthCount;const rStart=recoverStartMonth();const monthOffset=(Number(month.slice(0,4))-Number(rStart.slice(0,4)))*12+Number(month.slice(5,7))-Number(rStart.slice(5,7));const recover=prefs.recoverEnabled&&monthOffset>=0&&monthOffset<recoverMonthCount?recoverAmount:0;const fixed=otherFixed+fieldCosts+recover;const costs=num(prefs.variable)+num(prefs.tax)+num(prefs.reserve);const ok=costs<100;const target=ok?(debts+fixed)/(1-costs/100):NaN;return{debts,fuelMonth,lunchMonth,fieldCosts,otherFixed,recover,recoverAmount,recoverMonthCount,fixed,costs,target,ok}}
 function writePrefs(){for(const key of ['personal','business','extra','variable','tax','reserve','days','fuelWeekly','lunchDaily','recoverBalance','recoverMonths']){$(key).value=prefs[key]??0}$('recoverEnabled').checked=!!prefs.recoverEnabled;$('recoverStart').value=recoverStartMonth();$('earned').value=prefs.earned?.[month]??0}
@@ -488,7 +508,7 @@ function stateCopy(){return structuredClone({items:data,bankSeed,prefs})}
 async function persistRestoreState(){const savedAt=new Date().toISOString(),st=structuredClone({id:'state',version:2,savedAt,items:data,bankSeed,prefs});
  await dataOp('kv','readwrite','put',st);
  try{const json=JSON.stringify(st);if(json.length>LS_MAX)throw Error('cópia grande');localStorage.setItem(KEY,json);localStorage.removeItem(IDB_FLAG);lsMirror=true}catch(_){lsMirror=false;try{localStorage.setItem(IDB_FLAG,'1')}catch(_){}}
- idbHealthy=true;storageOk();
+ idbHealthy=true;saveFailedUnpersisted=false;showSaveProgress(false);storageOk();
 }
 /* Validação antes de criar snapshot ou gravar fotos: aceita legado sem txid,
    mas não permite dados que quebrem a renderização ou confundam classificações. */
@@ -1101,7 +1121,7 @@ $('monthPick').value=month;writePrefs();render();renderBank();renderMEI();render
 refreshOverdueUI(true);
 window.addEventListener('pageshow',event=>{if(event.persisted){lateDismissed=false;refreshOverdueUI(true)}});
 if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
-loadFromIdb().then(refreshUndoUI);
+document.body.inert=true;loadFromIdb().then(refreshUndoUI).finally(()=>{document.body.inert=false});
 refreshBackupUI();
 
 // Instalação progressiva, sem bloquear funções do painel e sem rede externa

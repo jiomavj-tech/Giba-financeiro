@@ -1,4 +1,8 @@
-GIBA Financeiro PWA — VERSÃO 10.5
+GIBA Financeiro PWA — VERSÃO 10.6
+
+NOVO NA 10.6
+- Fila de gravação captura cópias imutáveis de cada alteração. Se não há cópia no localStorage, o painel indica gravação pendente até a confirmação do IndexedDB e não anuncia sucesso prematuro. Em caso de falha, mostra alerta e mantém as alterações em memória para backup.
+- Migração aguarda leitura inicial. O marcador do banco principal impede substituir um IndexedDB ausente/ilegível por espelho antigo; sem marcador, espelho mais recente atualiza o banco. Não abra o painel em várias abas ao mesmo tempo; não há mesclagem automática entre abas.
 
 NOVO NA 10.5
 - OFX só anuncia sucesso depois da gravação confirmada no IndexedDB. Falha reverte o estado em memória, preserva classificações e permite tentar novamente pela prévia.
