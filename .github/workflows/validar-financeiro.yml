@@ -47,3 +47,5 @@ jobs:
           git archive 8f59b0f38800375d85c3f3afb37880ab204c6aeb index.html sw.js manifest.webmanifest icons | tar -x -C /tmp/fin-baseline-backup
           FIN_TEST_ROOT=/tmp/fin-baseline-backup FIN_BASELINE=1 python tests/backup-photos.py
       - run: python tests/backup-photos.py
+      - name: Reproduzir interrupção de restauração e undo v10.8
+        run: FIN_BASELINE=1 python tests/restore-crash.py
