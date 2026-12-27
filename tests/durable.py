@@ -53,7 +53,7 @@ with sync_playwright() as p:
    assert page.evaluate("async()=> (await goodDataOp('kv','readonly','get','state')).bankSeed.length")==1
    assert any('Nada foi importado' in x for x in dialogs)
    # A prévia é refeita, o usuário pode confirmar novamente e o estado fica durável.
-   page.evaluate('dataOp=goodDataOp')
+   page.evaluate('()=>{dataOp=goodDataOp}')
    page.locator('#ofxConfirm').click();expect(page.locator('#ofxModal')).not_to_be_visible()
    assert page.evaluate("async()=> (await dataOp('kv','readonly','get','state')).bankSeed.length")==2
    page.reload(wait_until='load');page.wait_for_function('idbLoaded')
