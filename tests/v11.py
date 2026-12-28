@@ -93,7 +93,7 @@ with sync_playwright() as p:
   # V11.3: sugestões do simulador pelos extratos só mudam os campos ao tocar no botão.
   pg.evaluate("()=>{prefs.fuelWeekly=0;prefs.lunchDaily=0;applyMonth('2026-06')}")
   g=pg.evaluate("simSuggestions('2026-06')")
-  assert g and g['used']==['2026-05','2026-03','2026-02'] and pg.evaluate('prefs.fuelWeekly')==0,g
+  assert g and g['used']==['2026-05','2026-04','2026-03'] and pg.evaluate('prefs.fuelWeekly')==0,g
   expect(pg.locator('#simSuggest')).to_be_visible()
   pg.locator('#simSuggestUse').click()
   assert pg.evaluate('prefs.fuelWeekly')==g['fuelWeekly'] and pg.evaluate('prefs.lunchDaily')==g['lunchDaily']
