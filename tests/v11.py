@@ -154,9 +154,10 @@ with sync_playwright() as p:
   rec=Path(d.value.path()).read_text(encoding='utf-8')
   assert all(k in rec for k in ('RECIBO','PESSOA FICTICIA N','duzentos e cinquenta reais','instalação de teste','EMPRESA FICTICIA','Cidade Ficticia, 1 de agosto de 2026')),rec[:600]
   assert pg.evaluate("prefs.receiptIssuer.name")=='EMPRESA FICTICIA' and not answers
+  assert 'RECIBO Nº 0001' in rec
   answers.extend(['OUTRO NOME','serviço 2'])
   with pg.expect_download() as d:pg.locator('[data-txreceipt="n1"]').click()
-  assert 'OUTRO NOME' in Path(d.value.path()).read_text(encoding='utf-8') and not answers
+  r2=Path(d.value.path()).read_text(encoding='utf-8');assert 'OUTRO NOME' in r2 and 'RECIBO Nº 0001' in r2 and not answers
   assert pg.locator('[data-txreceipt]').count()==pg.evaluate("[...document.querySelectorAll('#bankTransactions tr')].filter(r=>r.querySelector('[data-txreceipt]')).length")
   pg.locator('#bankSearch').fill('')
   assert pg.evaluate("parseCsvStatement('Data;Descrição;Valor;Observação\\n01/02/2026;PIX FICTICIO;10,00;nota de teste\\n').rows[0].note")=='nota de teste'
