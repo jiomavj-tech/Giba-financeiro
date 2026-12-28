@@ -1,4 +1,8 @@
-GIBA Financeiro PWA — VERSÃO 12.2
+GIBA Financeiro PWA — VERSÃO 12.3
+
+NOVO NA 12.3
+- Resumo do ano mostra as "Retiradas da empresa para você" (transferências internas que saíram da conta da empresa) e os "Aportes seus na empresa" (transferências suas que entraram nela). Também vão no CSV e no relatório para o contador.
+- Acessibilidade: as listas de "Tipo de receita" e "Nota fiscal" do painel do MEI ganharam nome para leitor de tela.
 
 NOVO NA 12.2
 - Quadro "Novidades desta versão" no topo, uma vez por versão, com atalhos para a busca, o Resumo do ano e o DAS. Some ao tocar em "Entendi".
