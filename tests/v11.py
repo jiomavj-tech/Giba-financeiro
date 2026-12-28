@@ -135,6 +135,10 @@ with sync_playwright() as p:
   assert pg.evaluate('data.length')==n0
   pg.locator('#modal').evaluate("m=>m.querySelector('form').requestSubmit()")
   pg.wait_for_function(f'data.length==={n0+1}');pg.wait_for_function('!idbWriting')
+  # V12.0: relatório do ano com DAS, mistura entre contas e pagamentos que se repetem.
+  with pg.expect_download() as d:pg.locator('#yearDoc').click()
+  rel=Path(d.value.path()).read_text(encoding='utf-8')
+  assert all(k in rel for k in ('DAS mensal','Mistura entre as contas','Pagamentos que se repetem','FORNECEDOR FICTICIO','POSTO RECORRENTE')),rel[:400]
   vis=pg.evaluate("[...document.querySelectorAll('[hidden]')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.id||e.className||e.tagName)")
   assert not vis,('elementos hidden visíveis',vis)
   assert not errs,errs

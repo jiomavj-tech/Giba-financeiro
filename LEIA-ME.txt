@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 11.9
+GIBA Financeiro PWA — VERSÃO 12.0
+
+NOVO NA 12.0
+- O "Relatório do ano (imprimir / PDF)" agora leva também: o DAS de cada mês (pago, pago depois do dia 20, pago por fora ou não achado), a mistura entre as contas com os favorecidos, os pagamentos que se repetem e as entradas com observação. É o que levar para o contador junto com o resumo.
 
 NOVO NA 11.9
 - Mais rápido com muitos lançamentos: a lista "Classificar" e as regras automáticas foram aceleradas. Num teste com 29 mil lançamentos fictícios (cerca de 20 anos no seu ritmo), redesenhar tudo caiu de cerca de 1,1 s para 0,6 s. Com o volume de 2026 (1.453), fica abaixo de 0,1 s. Nada mudou no resultado.
