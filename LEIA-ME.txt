@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 13.3
+GIBA Financeiro PWA — VERSÃO 13.4
+
+NOVO NA 13.4
+- Tema escuro opcional: botão "🌙 Tema escuro" no rodapé (e "☀ Tema claro" para voltar). Fica gravado neste aparelho. As cores escuras são geradas a partir das cores do app pelo arquivo tools/gerar-tema-escuro.py; os testes automáticos tiram fotos da tela nos dois temas e medem o contraste do texto.
 
 NOVO NA 13.3
 - "↓ Vencimentos para a agenda (.ics)", no fim da tabela de contas: cria um arquivo com as contas em aberto que vencem de hoje em diante, cada uma como evento de dia inteiro com aviso um dia antes. No celular, abra o arquivo e escolha a agenda; no computador, Google Agenda > Configurações > Importar. Nada é enviado pela internet. Se importar de novo depois, o Google pode criar eventos repetidos; apague os antigos antes.
