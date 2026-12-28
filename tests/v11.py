@@ -225,7 +225,7 @@ with sync_playwright() as p:
   pg.evaluate("window.scrollTo(0,0)");pg.screenshot(path=f'/tmp/telas/claro-{width}.png',full_page=True)
   if width<500:
    import base64
-   for nm in ('resumoAno','yearChart','yearMixing','meiDasPanel','historicoBancario','centralClassificacao','painelGastos'):
+   for nm in ('monthRoutine','resumoAno','yearChart','yearMixing','meiDasPanel','historicoBancario','centralClassificacao','painelGastos'):
     y=pg.evaluate(f"(e=>e?Math.max(0,Math.round(e.getBoundingClientRect().top+window.scrollY-20)):-1)(document.getElementById('{nm}'))")
     if y>=0:print('TELACLARA:'+nm+':'+base64.b64encode(pg.screenshot(type='jpeg',quality=45,full_page=True,clip={'x':0,'y':y,'width':width,'height':800})).decode())
   pg.locator('#themeToggle').click();assert pg.evaluate("document.documentElement.classList.contains('dark')")
