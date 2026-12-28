@@ -24,6 +24,8 @@ with sync_playwright() as p:
   ctx=browser.new_context(viewport={'width':width,'height':800})
   pg=ctx.new_page();errs=[];dialogs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('dialog',lambda d:(dialogs.append(d.message),d.accept()))
   pg.goto(url,wait_until='load');pg.wait_for_function('idbLoaded')
+  vis=pg.evaluate("[...document.querySelectorAll('[hidden]')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.id||e.className||e.tagName)")
+  assert not vis,('elementos hidden visíveis',vis)
   def csv(name,content,acc=None):
    pg.locator('#csvFile').set_input_files({'name':name,'mimeType':'text/csv','buffer':content.encode('utf8')})
    expect(pg.locator('#ofxModal')).to_be_visible()
@@ -114,6 +116,8 @@ with sync_playwright() as p:
   pg.wait_for_function("debitCategory(bankSeed.find(x=>x.txid==='k1'))==='Materiais para serviços'&&debitCategory(bankSeed.find(x=>x.txid==='k2'))==='Materiais para serviços'")
   assert pg.evaluate("prefs.bankDebitOverrides.k3===undefined"),'a outra conta não pode mudar'
   pg.locator('#bankSearch').fill('');expect(pg.locator('#bulkSearch')).to_be_hidden()
+  vis=pg.evaluate("[...document.querySelectorAll('[hidden]')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.id||e.className||e.tagName)")
+  assert not vis,('elementos hidden visíveis',vis)
   assert not errs,errs
   ctx.close();print(f'OK {width}px: CSV importado sem duplicar, busca, resumo anual e aviso de devolução.')
  browser.close()
