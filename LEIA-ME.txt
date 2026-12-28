@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 12.4
+GIBA Financeiro PWA — VERSÃO 12.5
+
+NOVO NA 12.5
+- A busca das movimentações avisa quando acha lançamentos também na outra conta, com o botão "Ver N na conta pessoal" (ou "da empresa") para trocar na hora mantendo a busca.
 
 NOVO NA 12.4
 - Resumo do ano ganhou um gráfico simples mês a mês: barra verde do faturamento MEI e barra laranja dos gastos (empresa + pessoal), com os valores ao lado.

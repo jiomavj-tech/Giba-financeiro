@@ -65,6 +65,13 @@ with sync_playwright() as p:
   for q,n in (('cliente ficticio b','2'),('1.234,56','2'),('combustivel','1'),('nada-disso','0')):
    pg.locator('#bankSearch').fill(q);expect(pg.locator('#bankListNote')).to_contain_text(f'de {n} lançamentos')
   pg.locator('#bankSearch').fill('')
+  # V12.5: achou na outra conta -> botão para trocar.
+  expect(pg.locator('#bankSearchOther')).to_be_hidden()
+  pg.evaluate("()=>{bankSeed.push({txid:'so-pf',account:'pf',date:'2026-02-10',amount:-33,description:'CARTAO DEBITO - SO NA PESSOAL'});renderAll()}")
+  pg.locator('#bankSearch').fill('so na pessoal');expect(pg.locator('#bankListNote')).to_contain_text('de 0 lançamentos')
+  expect(pg.locator('#bankSearchOther')).to_have_text('Ver 1 na conta pessoal');pg.locator('#bankSearchOther').click()
+  expect(pg.locator('#bankHistoryTitle')).to_have_text('Movimentações pessoais');expect(pg.locator('#bankListNote')).to_contain_text('de 1 lançamentos');expect(pg.locator('#bankSearchOther')).to_be_hidden()
+  pg.evaluate("()=>{bankSeed=bankSeed.filter(x=>x.txid!=='so-pf');renderAll()}");pg.locator('#bankSearch').fill('');pg.locator('[data-banktab="pj"]').click()
   # Resumo do ano por conta e categoria.
   expect(pg.locator('#resumoAno')).to_be_visible()
   S=pg.evaluate("yearSummary('2026')")
