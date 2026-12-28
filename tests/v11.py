@@ -201,6 +201,9 @@ with sync_playwright() as p:
   # V13.6: Esc fecha janelas.
   pg.evaluate("openForm(null)");expect(pg.locator('#modal')).to_be_visible();pg.keyboard.press('Escape');expect(pg.locator('#modal')).not_to_be_visible()
   pg.evaluate("lateDismissed=false;renderOverdueList();$('overdueModal').classList.add('open')");pg.keyboard.press('Escape');assert not pg.evaluate("$('overdueModal').classList.contains('open')")
+  # V13.10: rotina do mês.
+  pg.evaluate("renderAll()");expect(pg.locator('#routineList')).to_contain_text('Extrato da empresa');expect(pg.locator('#routineList')).to_contain_text('backup')
+  assert pg.locator('#routineList li').count()>=5
   # V12.0: relatório do ano com DAS, mistura entre contas e pagamentos que se repetem.
   with pg.expect_download() as d:pg.locator('#yearDoc').click()
   rel=Path(d.value.path()).read_text(encoding='utf-8')

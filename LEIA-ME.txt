@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 13.9
+GIBA Financeiro PWA — VERSÃO 13.10
+
+NOVO NA 13.10
+- Quadro "Rotina do mês" antes do painel do MEI: mostra com ✓ o que está em dia e com ○ ou ⚠ o que falta — extrato da empresa e pessoal importados há até 10 dias, lançamentos para identificar, DAS do mês passado, contas vencidas sem baixa e backup feito há menos de 7 dias.
 
 NOVO NA 13.9
 - O gráfico mês a mês do Resumo do ano não mostra os meses que ainda não chegaram (a tabela embaixo continua com os 12).
