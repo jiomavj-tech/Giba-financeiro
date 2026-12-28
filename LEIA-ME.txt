@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 12.7
+GIBA Financeiro PWA — VERSÃO 12.8
+
+NOVO NA 12.8
+- "Mistura entre as contas" agora mostra também os clientes que pagaram serviço na conta pessoal (já contados no faturamento MEI), no app e no relatório para o contador.
 
 NOVO NA 12.7
 - Contas vencidas sem baixa: quando o extrato importado tem uma saída do mesmo valor, na mesma conta (ou em qualquer conta, se a conta estiver "A definir"), de 7 dias antes a 10 dias depois do vencimento, a lista mostra "💳 Parece pago" com a data e o nome do extrato. Ao tocar em "Confirmar / anexar", a data do pagamento já vem preenchida com a data do extrato. Nada é baixado sozinho: você confere e salva. Cada saída do extrato só serve para uma conta.

@@ -163,6 +163,12 @@ with sync_playwright() as p:
   pg.evaluate("openPayForm('bill-f')");assert pg.evaluate("$('payDate').value")=='2026-03-12';pg.evaluate("closePayForm()")
   assert pg.evaluate("data.find(x=>x.id==='bill-f').status")=='pending'
   pg.evaluate("()=>{data=data.filter(x=>!x.id.startsWith('bill-'));bankSeed=bankSeed.filter(x=>!['bf1','bf2'].includes(x.txid));renderAll()}")
+  # V12.8: clientes pagando na conta pessoal.
+  pg.evaluate("()=>{bankSeed.push({txid:'cp1',account:'pf',date:'2026-04-04',amount:321,description:'CREDITO PIX - CLIENTE FICTICIO PF'});prefs.bankCreditOverrides=prefs.bankCreditOverrides||{};renderAll()}")
+  cop=pg.evaluate("(()=>{const r=bankSeed.filter(x=>x.account==='pf'&&x.amount>0&&x.date.startsWith('2026')&&txIsMeiRevenue(x));return [r.length,Math.round(r.reduce((t,x)=>t+x.amount,0)*100)/100]})()")
+  m=pg.evaluate("accountMixing('2026').clientsOnPersonal");assert [m['count'],m['total']]==cop,(m,cop)
+  if cop[0]:expect(pg.locator('#yearMixing')).to_contain_text('Clientes pagando serviço na conta pessoal')
+  pg.evaluate("()=>{bankSeed=bankSeed.filter(x=>x.txid!=='cp1');renderAll()}")
   # V12.0: relatório do ano com DAS, mistura entre contas e pagamentos que se repetem.
   with pg.expect_download() as d:pg.locator('#yearDoc').click()
   rel=Path(d.value.path()).read_text(encoding='utf-8')
