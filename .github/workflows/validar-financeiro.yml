@@ -26,6 +26,7 @@ jobs:
       - run: python tests/restaurar.py
       - run: python tests/mei-anos.py
       - run: python tests/ofx.py
+      - run: python tests/v11.py
       - name: Reproduzir defeitos da v10.4 em perfil fictício
         run: |
           mkdir -p /tmp/fin-baseline

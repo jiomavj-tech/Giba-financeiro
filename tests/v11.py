@@ -1,0 +1,79 @@
+"""V11 com dados exclusivamente fictícios: busca nas movimentações, resumo do ano por conta/categoria,
+importação de planilha CSV sem duplicar e aviso de devolução só quando o valor não foi compensado."""
+from playwright.sync_api import sync_playwright,expect
+from pathlib import Path
+from functools import partial
+import http.server,threading,os
+ROOT=Path(os.environ.get('FIN_TEST_ROOT') or Path(__file__).resolve().parents[1])
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*a):pass
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url=f'http://127.0.0.1:{server.server_address[1]}/index.html'
+EMPRESA='\ufeffData;Descrição;Entrada (R$);Saída (R$);Saldo (R$);Categoria\n'+\
+ '05/01/2026;CREDITO PIX - CLIENTE FICTICIO A;300,00;;300,00;Serviço\n'+\
+ '06/01/2026;CARTAO DEBITO - POSTO FICTICIO;;120,50;179,50;Veículo / combustível\n'+\
+ '07/01/2026;CARTAO DEBITO - PADARIA FICTICIA;;12,30;167,20;Alimentação / mercado\n'+\
+ '10/02/2026;CREDITO PIX - CLIENTE FICTICIO B;1.234,56;;1.401,76;Serviço\n'+\
+ '11/02/2026;DEVOLUCAO PIX - CLIENTE FICTICIO B;;1.234,56;167,20;Devolução a cliente\n'+\
+ '12/02/2026;SALDO DO DIA;;;167,20;\n'
+PESSOAL='Data,Histórico,Valor\n2026-01-08,CARTAO DEBITO - MERCADO FICTICIO,-45.90\n2026-01-09,CREDITO PIX - PARENTE FICTICIO,100.00\n'
+with sync_playwright() as p:
+ browser=p.chromium.launch()
+ for width in (360,400):
+  ctx=browser.new_context(viewport={'width':width,'height':800})
+  pg=ctx.new_page();errs=[];dialogs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('dialog',lambda d:(dialogs.append(d.message),d.accept()))
+  pg.goto(url,wait_until='load');pg.wait_for_function('idbLoaded')
+  def csv(name,content,acc=None):
+   pg.locator('#csvFile').set_input_files({'name':name,'mimeType':'text/csv','buffer':content.encode('utf8')})
+   expect(pg.locator('#ofxModal')).to_be_visible()
+   expect(pg.locator('#ofxTitle')).to_have_text('Importar planilha CSV')
+   if acc:pg.locator('#ofxAccount').select_option(acc)
+  csv('extrato_empresa.csv',EMPRESA)
+  assert pg.evaluate("ofxPlan.account==='pj' && ofxPlan.add.length===5 && ofxPlan.skipped.length===1 && ofxPlan.info.balance===167.2"),pg.evaluate('JSON.stringify(ofxPlan.info)')
+  pg.locator('#ofxConfirm').click();expect(pg.locator('#ofxModal')).not_to_be_visible();pg.wait_for_function('!idbWriting')
+  assert pg.evaluate("bankSeed.length===5 && bankSeed.every(x=>x.source==='csv')")
+  assert pg.evaluate("debitCategory(bankSeed.find(x=>/POSTO/.test(x.description)))==='Combustível' && debitCategory(bankSeed.find(x=>/PADARIA/.test(x.description)))==='Restaurantes e padarias'")
+  assert pg.evaluate("meiSummary().total===0"),'entradas importadas não podem somar no MEI sem confirmação'
+  # Reimportar não duplica.
+  csv('extrato_empresa.csv',EMPRESA);expect(pg.locator('#ofxConfirm')).to_be_disabled()
+  assert pg.evaluate('ofxPlan.dup.length===5');pg.locator('#ofxCancel').click()
+  csv('pessoal.csv',PESSOAL,'pf');pg.locator('#ofxConfirm').click();expect(pg.locator('#ofxModal')).not_to_be_visible();pg.wait_for_function('!idbWriting')
+  assert pg.evaluate("bankSeed.filter(x=>x.account==='pf').length===2")
+  # Planilha sem colunas e arquivo xlsx: aviso claro, nada gravado.
+  pg.locator('#csvFile').set_input_files({'name':'x.csv','mimeType':'text/csv','buffer':b'Nome;Coisa\nx;y\n'})
+  pg.wait_for_function("document.getElementById('csvFile').value===''")
+  pg.locator('#csvFile').set_input_files({'name':'x.xlsx','mimeType':'application/octet-stream','buffer':b'PK'})
+  pg.wait_for_function("document.getElementById('csvFile').value===''")
+  assert any('cabeçalho' in d for d in dialogs) and any('Salve a planilha como CSV' in d for d in dialogs)
+  assert pg.evaluate('bankSeed.length===7')
+  # Classificar os créditos de serviço: devolução do mesmo valor compensada não gera aviso; sem compensação gera.
+  pg.evaluate("""()=>{for(const x of bankSeed.filter(x=>x.account==='pj'&&x.amount>0)){prefs.bankOverrides[x.txid]='service';prefs.bankReviewed[x.txid]=true}
+   const b=bankSeed.find(x=>x.amount===1234.56);meiNormalize().bankDetails[b.txid]={include:false};save();renderAll()}""")
+  pg.wait_for_function('!idbWriting')
+  assert 'DEVOLUÇÃO' not in pg.locator('#meiRisk').inner_text()
+  pg.evaluate("()=>{const b=bankSeed.find(x=>x.amount===1234.56);meiNormalize().bankDetails[b.txid]={};renderMEI()}")
+  pg.evaluate("()=>{bankSeed.push({txid:'f-x',account:'pj',date:'2026-03-01',amount:-50,description:'DEVOLUCAO PIX - CLIENTE FICTICIO A'});renderMEI()}")
+  assert 'DEVOLUÇÃO' in pg.locator('#meiRisk').inner_text()
+  pg.evaluate("()=>{bankSeed=bankSeed.filter(x=>x.txid!=='f-x');renderAll()}")
+  # Busca por nome, valor brasileiro e categoria sem acento (todo o período da conta).
+  pg.locator('[data-banktab="pj"]').click()
+  for q,n in (('cliente ficticio b','2'),('1.234,56','2'),('combustivel','1'),('nada-disso','0')):
+   pg.locator('#bankSearch').fill(q);expect(pg.locator('#bankListNote')).to_contain_text(f'de {n} lançamentos')
+  pg.locator('#bankSearch').fill('')
+  # Resumo do ano por conta e categoria.
+  expect(pg.locator('#resumoAno')).to_be_visible()
+  S=pg.evaluate("yearSummary('2026')")
+  assert abs(S['mei']-1534.56)<0.001 and abs(S['inPJ']-1534.56)<0.001 and abs(S['inPF']-100)<0.001,S
+  assert abs(S['outPJ']-1367.36)<0.001 and abs(S['outPF']-45.9)<0.001,S
+  assert abs(S['consPJ']-132.8)<0.001 and abs(S['consPF']-45.9)<0.001,S
+  expect(pg.locator('#yearExpense')).to_contain_text('Movimentação financeira')
+  with pg.expect_download() as d:pg.locator('#yearCsv').click()
+  body=Path(d.value.path()).read_text(encoding='utf-8-sig')
+  assert '"faturamento_mei"' in body and '1534,56' in body,body[:300]
+  with pg.expect_download() as d:pg.locator('#yearDoc').click()
+  assert 'Resumo do ano 2026' in Path(d.value.path()).read_text(encoding='utf-8')
+  assert not errs,errs
+  ctx.close();print(f'OK {width}px: CSV importado sem duplicar, busca, resumo anual e aviso de devolução.')
+ browser.close()
+server.shutdown()

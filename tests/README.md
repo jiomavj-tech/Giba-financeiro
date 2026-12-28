@@ -19,3 +19,5 @@ A CI não publica. Antes de atualizar o app utilizado no aparelho, faça e confi
 - `python tests/backup-photos.py`: vínculo legado, backup parcial, restauração de 301 fotos sintéticas, aviso e desfazer; CI reproduz defeitos da V10.7.
 
 - `python tests/restore-crash.py`: interrupção restauração/undo antes/depois de commit, reconciliação na abertura em perfis sintéticos; CI reproduz defeitos da 10.8.
+
+- `python tests/v11.py`: planilha CSV (empresa e pessoal) sem duplicar, entradas a confirmar, busca por nome/valor/categoria, resumo anual por conta e categoria com CSV/relatório e aviso de devolução compensada.

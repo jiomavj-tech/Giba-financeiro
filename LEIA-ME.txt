@@ -1,4 +1,11 @@
-GIBA Financeiro PWA — VERSÃO 10.9
+GIBA Financeiro PWA — VERSÃO 11.0
+
+NOVO NA 11.0
+- Busca nas movimentações: digite um nome (ex.: o cliente), um valor (ex.: 4137,85) ou uma categoria. A busca olha todo o período da conta escolhida; os totais do mês não mudam.
+- Resumo do ano por conta e categoria: entradas por tipo (faturamento MEI, transferências, empréstimos, reembolsos) e saídas por categoria, separadas em Empresa e Pessoal, mês a mês. Botões para baixar CSV e relatório para imprimir/PDF para o contador. Pagamento de fatura de cartão, empréstimo, transferências e aplicações ficam em "movimentação financeira", fora dos gastos, para não somar duas vezes.
+- Importar planilha CSV (botão "↑ Planilha CSV"): aceita colunas Data, Descrição e Valor, ou Entrada e Saída, com ponto e vírgula ou vírgula, datas 31/12/2026 ou 2026-12-31 e valores 1.234,56. Usa a mesma prévia do OFX: não duplica, reconhece lançamentos que já estão no app e entradas novas chegam "a confirmar" (não somam no MEI sozinhas). Coluna Categoria, se existir, vira sugestão para conferir. Arquivo .xlsx: salve como CSV antes, uma aba por vez.
+- Aviso de devolução no painel do MEI só aparece quando o dinheiro devolvido não tem um crédito de mesmo valor do mesmo cliente, até 15 dias antes ou depois, já fora do MEI.
+- Sem mudança na forma de gravar, restaurar ou nos backups. Faça backup antes de atualizar, como sempre.
 
 NOVO NA 10.9
 - Restauração e desfazer registram diário privado antes de alterar as fotos. Em caso de interrupção, a próxima abertura reconcilia comprovantes com o estado financeiro confirmado. A cópia de desfazer fica disponível até conclusão; se a recuperação não for possível, o painel bloqueia novas gravações e preserva o diário.
