@@ -155,6 +155,14 @@ with sync_playwright() as p:
   got=pg.evaluate("data.filter(x=>x.name.startsWith('MAQUINA FICTICIA')).map(x=>[x.name,x.month,x.date,x.amount,x.status]).sort((a,b)=>a[1].localeCompare(b[1]))")
   assert got==[['MAQUINA FICTICIA (1/3)','2026-01','2026-01-31',100,'pending'],['MAQUINA FICTICIA (2/3)','2026-02','2026-02-28',100,'pending'],['MAQUINA FICTICIA (3/3)','2026-03','2026-03-31',100,'pending']],got
   eid=pg.evaluate("data.find(x=>x.name==='MAQUINA FICTICIA (2/3)').id");pg.evaluate(f"openForm('{eid}')");expect(pg.locator('#fInstallWrap')).to_be_hidden();pg.locator('#cancel').click()
+  # V12.7: conta vencida com saída igual no extrato -> sugestão, sem baixa automática.
+  pg.evaluate("()=>{data.push({id:'bill-f',name:'BOLETO FICTICIO',amount:77.7,date:'2026-03-10',month:'2026-03',account:'pj',status:'pending',confidence:'confirmed',category:'Boleto'},{id:'bill-g',name:'OUTRO FICTICIO',amount:77.7,date:'2026-03-11',month:'2026-03',account:'pj',status:'pending',confidence:'confirmed',category:'Boleto'});bankSeed.push({txid:'bf1',account:'pj',date:'2026-03-12',amount:-77.7,description:'PAGAMENTO BOLETO - FICTICIO'},{txid:'bf2',account:'pf',date:'2026-03-12',amount:-77.7,description:'OUTRA CONTA'});renderOverdueList()}")
+  assert pg.evaluate("billStatementMatches(overdueItems()).get('bill-f')?.txid")=='bf1'
+  assert pg.evaluate("billStatementMatches(overdueItems()).has('bill-g')")==False
+  assert 'Parece pago' in pg.evaluate("$('overdueList').textContent")
+  pg.evaluate("openPayForm('bill-f')");assert pg.evaluate("$('payDate').value")=='2026-03-12';pg.evaluate("closePayForm()")
+  assert pg.evaluate("data.find(x=>x.id==='bill-f').status")=='pending'
+  pg.evaluate("()=>{data=data.filter(x=>!x.id.startsWith('bill-'));bankSeed=bankSeed.filter(x=>!['bf1','bf2'].includes(x.txid));renderAll()}")
   # V12.0: relatório do ano com DAS, mistura entre contas e pagamentos que se repetem.
   with pg.expect_download() as d:pg.locator('#yearDoc').click()
   rel=Path(d.value.path()).read_text(encoding='utf-8')
