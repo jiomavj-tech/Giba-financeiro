@@ -1,4 +1,8 @@
-GIBA Financeiro PWA — VERSÃO 12.9
+GIBA Financeiro PWA — VERSÃO 13.0
+
+NOVO NA 13.0
+- Relatórios (.html) para o contador ficam melhores no celular (tabelas largas rolam dentro do quadro, letra menor) e na impressão / PDF (linhas não se partem entre páginas, títulos não ficam sozinhos no fim da página, números alinhados).
+- Correção: na tabela "Entradas com observação" do relatório do ano, conta, nome e observação estavam alinhados à direita; agora só o valor fica à direita.
 
 NOVO NA 12.9
 - Depois de mudar a categoria em lote pela busca, aparece o botão "↶ Desfazer a última mudança em lote", que volta cada saída à categoria que tinha antes. Vale enquanto o app estiver aberto.

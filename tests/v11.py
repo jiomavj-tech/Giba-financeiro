@@ -178,6 +178,9 @@ with sync_playwright() as p:
   with pg.expect_download() as d:pg.locator('#yearDoc').click()
   rel=Path(d.value.path()).read_text(encoding='utf-8')
   assert all(k in rel for k in ('Retiradas da empresa','DAS mensal','Mistura entre as contas','Pagamentos que se repetem','FORNECEDOR FICTICIO','POSTO RECORRENTE')),rel[:400]
+  # V13.0: o relatório aberto num celular não rola a página para o lado.
+  rp=ctx.new_page();rp.set_content(rel.replace('<button onclick="window.print()">','<button>'));sw=rp.evaluate('[document.documentElement.scrollWidth,document.documentElement.clientWidth]');rp.close()
+  assert sw[0]<=sw[1]+1,('relatório rola para o lado',width,sw)
   # V12.1: a página não pode rolar para o lado no celular (tabelas largas rolam dentro do próprio quadro).
   wide=pg.evaluate("""()=>{const W=document.documentElement.clientWidth;return [...document.querySelectorAll('#resumoAno *,#historicoBancario *,#meiDasPanel *,#simSuggest *')].filter(e=>{if(e.closest('.table-scroll'))return false;const r=e.getBoundingClientRect();return r.width>0&&(r.right>W+1)}).slice(0,8).map(e=>(e.id||e.className||e.tagName)+':'+Math.round(e.getBoundingClientRect().right))}""")
   assert not wide,('passa da largura da tela',width,wide)
