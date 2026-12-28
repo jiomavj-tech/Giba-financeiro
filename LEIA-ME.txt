@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 11.2
+GIBA Financeiro PWA — VERSÃO 11.3
+
+NOVO NA 11.3
+- Simulador da meta com números dos extratos: mostra a gasolina por semana e o restaurante/padaria por dia trabalhado (média dos até 3 meses com extrato antes do mês em análise, nas duas contas) e o faturamento já recebido no mês. Os campos só mudam se você tocar em "Usar esses valores".
 
 NOVO NA 11.2
 - Mistura entre as contas, no Resumo do ano: mostra fornecedores e ajudantes da empresa pagos pela conta pessoal (o mesmo favorecido que na conta da empresa é material, ferramenta ou mão de obra) e gastos com cara de pessoais pagos pela conta da empresa (mercado, cuidados pessoais, farmácia e transferências pessoais). Restaurante e combustível ficam de fora porque podem ser do trabalho. É só um aviso para conferir: nada é reclassificado sozinho.

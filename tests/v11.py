@@ -90,6 +90,14 @@ with sync_playwright() as p:
   assert any(o['name']=='FORNECEDOR FICTICIO' and o['total']==150 for o in mix['supplierOnPersonal']),mix
   assert any(o['cat']=='Mercados e supermercados' and o['total']==60 for o in mix['personalOnPJ']),mix
   expect(pg.locator('#yearMixing')).to_contain_text('FORNECEDOR FICTICIO')
+  # V11.3: sugestões do simulador pelos extratos só mudam os campos ao tocar no botão.
+  pg.evaluate("()=>{prefs.fuelWeekly=0;prefs.lunchDaily=0;applyMonth('2026-06')}")
+  g=pg.evaluate("simSuggestions('2026-06')")
+  assert g and g['used']==['2026-05','2026-03','2026-02'] and pg.evaluate('prefs.fuelWeekly')==0,g
+  expect(pg.locator('#simSuggest')).to_be_visible()
+  pg.locator('#simSuggestUse').click()
+  assert pg.evaluate('prefs.fuelWeekly')==g['fuelWeekly'] and pg.evaluate('prefs.lunchDaily')==g['lunchDaily']
+  assert pg.evaluate("simSuggestions('2025-01')") is None
   assert not errs,errs
   ctx.close();print(f'OK {width}px: CSV importado sem duplicar, busca, resumo anual e aviso de devolução.')
  browser.close()
