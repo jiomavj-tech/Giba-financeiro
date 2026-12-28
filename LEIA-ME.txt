@@ -1,4 +1,8 @@
-GIBA Financeiro PWA — VERSÃO 11.3
+GIBA Financeiro PWA — VERSÃO 11.4
+
+NOVO NA 11.4
+- DAS mensal no painel do MEI: para cada mês já vencido (o DAS vence no dia 20 do mês seguinte), mostra se o pagamento aparece nos extratos, se foi depois do dia 20, ou se não foi achado. Se pagou por outro banco, cartão ou lotérica, marque "pago por fora". Só contam nomes típicos de guia (Simples Nacional, PGMEI, DAS MEI, tributos, Receita Federal, DARF); "DAS" solto em nome de loja não conta.
+- Valores de 2026 informados pela Receita Federal: INSS R$ 81,05 (5% do salário mínimo de R$ 1.621), ISS R$ 5 e ICMS R$ 1. Serviços R$ 86,05; comércio ou indústria R$ 82,05; comércio e serviços R$ 87,05. Fonte: notícia do Portal do Simples Nacional (www8.receita.fazenda.gov.br/simplesnacional).
 
 NOVO NA 11.3
 - Simulador da meta com números dos extratos: mostra a gasolina por semana e o restaurante/padaria por dia trabalhado (média dos até 3 meses com extrato antes do mês em análise, nas duas contas) e o faturamento já recebido no mês. Os campos só mudam se você tocar em "Usar esses valores".

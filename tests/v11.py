@@ -98,6 +98,14 @@ with sync_playwright() as p:
   pg.locator('#simSuggestUse').click()
   assert pg.evaluate('prefs.fuelWeekly')==g['fuelWeekly'] and pg.evaluate('prefs.lunchDaily')==g['lunchDaily']
   assert pg.evaluate("simSuggestions('2025-01')") is None
+  # V11.4: DAS mensal (nome típico de guia; "DAS" solto em nome de loja não conta).
+  pg.evaluate("""()=>{bankSeed.push({txid:'d1',account:'pj',date:'2026-02-19',amount:-86.05,description:'PAGAMENTO DE TRIBUTOS - DAS SIMPLES NACIONAL'},{txid:'d2',account:'pj',date:'2026-04-02',amount:-87.4,description:'CONV SIMPLES NACIONAL'},{txid:'d3',account:'pf',date:'2026-02-10',amount:-30,description:'CARTAO DEBITO - ACAI MORRO DAS PEDRAS'});meiNormalize().year=2026;meiNormalize().dasPaid={'2026-05':true};renderMEI()}""")
+  st=pg.evaluate("dasStatus(2026)")
+  assert [o['state'] for o in st[:5]]==['found','found','missing','missing','manual'] and st[1]['late'] and not st[0]['late'],st[:5]
+  assert not pg.evaluate("isDasPayment(bankSeed.find(x=>x.txid==='d3'))")
+  pg.locator('[data-das-paid="2026-03"]').check()
+  pg.wait_for_function("meiNormalize().dasPaid['2026-03']===true")
+  expect(pg.locator('#meiDasStatus')).to_contain_text('86,05')
   assert not errs,errs
   ctx.close();print(f'OK {width}px: CSV importado sem duplicar, busca, resumo anual e aviso de devolução.')
  browser.close()
