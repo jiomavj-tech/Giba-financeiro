@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 11.8
+GIBA Financeiro PWA — VERSÃO 11.9
+
+NOVO NA 11.9
+- Mais rápido com muitos lançamentos: a lista "Classificar" e as regras automáticas foram aceleradas. Num teste com 29 mil lançamentos fictícios (cerca de 20 anos no seu ritmo), redesenhar tudo caiu de cerca de 1,1 s para 0,6 s. Com o volume de 2026 (1.453), fica abaixo de 0,1 s. Nada mudou no resultado.
 
 NOVO NA 11.8
 - Em "Pagamentos que se repetem", o botão "＋ Conta fixa" abre o formulário de Nova conta já preenchido: nome, valor típico (mediana), conta, vencimento no dia em que costuma ser pago no mês seguinte ao último pagamento, marcado como "estimada". Nada é gravado até você conferir e salvar.
