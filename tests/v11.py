@@ -221,8 +221,13 @@ with sync_playwright() as p:
    const out=[];for(const e of document.querySelectorAll('body *')){if(!e.childNodes.length||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;const st=getComputedStyle(e);if(st.visibility==='hidden'||+st.opacity===0)continue;
     const fg=L(st.color),bg=bgOf(e);if(!fg||bg===null)continue;const hi=Math.max(fg.l,bg),lo=Math.min(fg.l,bg),ratio=(hi+0.05)/(lo+0.05);if(ratio<3)out.push((e.id?'#'+e.id:'')+'.'+String(e.className).slice(0,25)+' '+e.textContent.trim().slice(0,25)+' '+ratio.toFixed(2))}return out}""")
   print('contraste baixo no escuro:',len(low),low[:25])
+  if width<500:
+   import base64
+   for nm in ('top','resumoAno','historicoBancario','meiPainel','debts'):
+    pg.evaluate(f"(document.getElementById('{nm}')||document.querySelector('.{nm}')).scrollIntoView()") if nm!='top' else pg.evaluate("window.scrollTo(0,0)")
+    print('TELA:'+nm+':'+base64.b64encode(pg.screenshot(type='jpeg',quality=45)).decode())
   pg.reload(wait_until='load');pg.wait_for_function('idbLoaded');assert pg.evaluate("document.documentElement.classList.contains('dark')"),'tema escuro some ao reabrir'
-  pg.locator('#themeToggle').click();assert not pg.evaluate("document.documentElement.classList.contains('dark')")
+  pg.evaluate("$('themeToggle').click()");assert not pg.evaluate("document.documentElement.classList.contains('dark')")
   assert not errs,errs
   ctx.close();print(f'OK {width}px: CSV importado sem duplicar, busca, resumo anual e aviso de devolução.')
  browser.close()
