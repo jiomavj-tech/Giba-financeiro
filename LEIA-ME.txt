@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 11.7
+GIBA Financeiro PWA — VERSÃO 11.8
+
+NOVO NA 11.8
+- Em "Pagamentos que se repetem", o botão "＋ Conta fixa" abre o formulário de Nova conta já preenchido: nome, valor típico (mediana), conta, vencimento no dia em que costuma ser pago no mês seguinte ao último pagamento, marcado como "estimada". Nada é gravado até você conferir e salvar.
 
 NOVO NA 11.7
 - Observação em cada movimentação: toque no 📝 ao lado do nome para escrever (ex.: "presente do irmão", "material da obra X"). Aparece embaixo do nome, entra na busca, no CSV da conta e no backup. Deixar em branco apaga.

@@ -127,6 +127,14 @@ with sync_playwright() as p:
   pg.wait_for_function("bankSeed.find(x=>x.txid==='n1').note===undefined")
   pg.locator('#bankSearch').fill('')
   assert pg.evaluate("parseCsvStatement('Data;Descrição;Valor;Observação\\n01/02/2026;PIX FICTICIO;10,00;nota de teste\\n').rows[0].note")=='nota de teste'
+  # V11.8: pagamento que se repete vira conta fixa pelo formulário (só grava ao salvar).
+  n0=pg.evaluate('data.length');i=pg.evaluate("__recurring.findIndex(o=>o.name==='POSTO RECORRENTE')")
+  assert i>=0
+  pg.locator(f'[data-recur="{i}"]').click();expect(pg.locator('#modal')).to_be_visible()
+  assert pg.evaluate("$('fName').value==='POSTO RECORRENTE'&&$('fAmount').value==='100.00'&&$('fDate').value==='2026-06-15'&&$('fConfidence').value==='estimate'")
+  assert pg.evaluate('data.length')==n0
+  pg.locator('#modal').evaluate("m=>m.querySelector('form').requestSubmit()")
+  pg.wait_for_function(f'data.length==={n0+1}');pg.wait_for_function('!idbWriting')
   vis=pg.evaluate("[...document.querySelectorAll('[hidden]')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.id||e.className||e.tagName)")
   assert not vis,('elementos hidden visíveis',vis)
   assert not errs,errs
