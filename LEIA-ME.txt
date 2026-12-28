@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 12.3
+GIBA Financeiro PWA — VERSÃO 12.4
+
+NOVO NA 12.4
+- Resumo do ano ganhou um gráfico simples mês a mês: barra verde do faturamento MEI e barra laranja dos gastos (empresa + pessoal), com os valores ao lado.
 
 NOVO NA 12.3
 - Resumo do ano mostra as "Retiradas da empresa para você" (transferências internas que saíram da conta da empresa) e os "Aportes seus na empresa" (transferências suas que entraram nela). Também vão no CSV e no relatório para o contador.
