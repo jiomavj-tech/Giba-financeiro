@@ -195,6 +195,9 @@ with sync_playwright() as p:
   assert 'DTSTART;VALUE=DATE:20300115' in un and 'DTEND;VALUE=DATE:20300116' in un and 'BOLETO FICTICIO\\; teste\\, agenda' in un and 'JA PAGO' not in un and 'TRIGGER:-P1D' in un,un[:800]
   assert all(len(l.encode())<=75 for l in ics.split('\r\n')),'linha longa no .ics'
   pg.evaluate("()=>{data=data.filter(x=>!x.id.startsWith('ics-'));save();renderAll()}")
+  # V13.6: Esc fecha janelas.
+  pg.evaluate("openForm(null)");expect(pg.locator('#modal')).to_be_visible();pg.keyboard.press('Escape');expect(pg.locator('#modal')).not_to_be_visible()
+  pg.evaluate("lateDismissed=false;renderOverdueList();$('overdueModal').classList.add('open')");pg.keyboard.press('Escape');assert not pg.evaluate("$('overdueModal').classList.contains('open')")
   # V12.0: relatório do ano com DAS, mistura entre contas e pagamentos que se repetem.
   with pg.expect_download() as d:pg.locator('#yearDoc').click()
   rel=Path(d.value.path()).read_text(encoding='utf-8')

@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 13.5
+GIBA Financeiro PWA — VERSÃO 13.6
+
+NOVO NA 13.6
+- No computador, a tecla Esc fecha a janela aberta (nova conta, pagamento, contas vencidas, importação, backup), como se tocasse em Cancelar.
 
 NOVO NA 13.5
 - DAS mensal em duas colunas no celular (antes eram 12 quadros um embaixo do outro).
