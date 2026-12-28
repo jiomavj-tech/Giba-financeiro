@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 13.6
+GIBA Financeiro PWA — VERSÃO 13.7
+
+NOVO NA 13.7
+- O botão de tema no rodapé agora tem três opções, trocando a cada toque: "Tema: claro", "Tema: escuro" e "Tema: automático" (segue o modo claro/escuro do celular e muda sozinho quando o celular muda).
 
 NOVO NA 13.6
 - No computador, a tecla Esc fecha a janela aberta (nova conta, pagamento, contas vencidas, importação, backup), como se tocasse em Cancelar.

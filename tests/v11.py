@@ -246,7 +246,10 @@ with sync_playwright() as p:
    pg.evaluate(fechar)
    assert not lowm,('pouco contraste na janela',nome,lowm)
   pg.reload(wait_until='load');pg.wait_for_function('idbLoaded');assert pg.evaluate("document.documentElement.classList.contains('dark')"),'tema escuro some ao reabrir'
-  pg.evaluate("$('themeToggle').click()");assert not pg.evaluate("document.documentElement.classList.contains('dark')")
+  pg.evaluate("$('themeToggle').click()");assert pg.evaluate("localStorage.getItem('giba-financeiro-tema')")=='auto'
+  pg.emulate_media(color_scheme='dark');pg.wait_for_function("document.documentElement.classList.contains('dark')");assert 'automático' in pg.locator('#themeToggle').inner_text()
+  pg.emulate_media(color_scheme='light');pg.wait_for_function("!document.documentElement.classList.contains('dark')")
+  pg.evaluate("$('themeToggle').click()");assert pg.evaluate("localStorage.getItem('giba-financeiro-tema')")=='claro' and not pg.evaluate("document.documentElement.classList.contains('dark')")
   assert not errs,errs
   ctx.close();print(f'OK {width}px: CSV importado sem duplicar, busca, resumo anual e aviso de devolução.')
  browser.close()
