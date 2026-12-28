@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 12.5
+GIBA Financeiro PWA — VERSÃO 12.6
+
+NOVO NA 12.6
+- Contas parceladas: ao criar uma conta nova, o campo "Parcelas" (1 a 48) lança uma conta por mês com o mesmo dia de vencimento (ou o último dia do mês, quando o mês é mais curto), com "(1/N)", "(2/N)"... no nome. O valor digitado é o de cada parcela. Só a primeira pode nascer como paga; as outras ficam em aberto. Ao editar, cada parcela é uma conta separada. Ideia vista no projeto aberto "Sistema Financeiro Pessoal e MEI" (jonathan-laco/sistema-financeiro, licença Apache-2.0); nenhum código copiado.
 
 NOVO NA 12.5
 - A busca das movimentações avisa quando acha lançamentos também na outra conta, com o botão "Ver N na conta pessoal" (ou "da empresa") para trocar na hora mantendo a busca.

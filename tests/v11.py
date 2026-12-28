@@ -148,6 +148,13 @@ with sync_playwright() as p:
   assert pg.evaluate('data.length')==n0
   pg.locator('#modal').evaluate("m=>m.querySelector('form').requestSubmit()")
   pg.wait_for_function(f'data.length==={n0+1}');pg.wait_for_function('!idbWriting')
+  # V12.6: conta nova parcelada.
+  n1=pg.evaluate('data.length');pg.evaluate("openForm(null)");expect(pg.locator('#fInstallWrap')).to_be_visible()
+  pg.locator('#fName').fill('MAQUINA FICTICIA');pg.locator('#fAmount').fill('100');pg.locator('#fDate').fill('2026-01-31');pg.locator('#fMonth').fill('2026-01');pg.locator('#fInstall').fill('3')
+  pg.locator('#modal').evaluate("m=>m.querySelector('form').requestSubmit()");pg.wait_for_function(f'data.length==={n1+3}');pg.wait_for_function('!idbWriting')
+  got=pg.evaluate("data.filter(x=>x.name.startsWith('MAQUINA FICTICIA')).map(x=>[x.name,x.month,x.date,x.amount,x.status]).sort((a,b)=>a[1].localeCompare(b[1]))")
+  assert got==[['MAQUINA FICTICIA (1/3)','2026-01','2026-01-31',100,'pending'],['MAQUINA FICTICIA (2/3)','2026-02','2026-02-28',100,'pending'],['MAQUINA FICTICIA (3/3)','2026-03','2026-03-31',100,'pending']],got
+  eid=pg.evaluate("data.find(x=>x.name==='MAQUINA FICTICIA (2/3)').id");pg.evaluate(f"openForm('{eid}')");expect(pg.locator('#fInstallWrap')).to_be_hidden();pg.locator('#cancel').click()
   # V12.0: relatório do ano com DAS, mistura entre contas e pagamentos que se repetem.
   with pg.expect_download() as d:pg.locator('#yearDoc').click()
   rel=Path(d.value.path()).read_text(encoding='utf-8')
