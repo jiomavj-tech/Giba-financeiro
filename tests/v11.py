@@ -139,6 +139,10 @@ with sync_playwright() as p:
   with pg.expect_download() as d:pg.locator('#yearDoc').click()
   rel=Path(d.value.path()).read_text(encoding='utf-8')
   assert all(k in rel for k in ('DAS mensal','Mistura entre as contas','Pagamentos que se repetem','FORNECEDOR FICTICIO','POSTO RECORRENTE')),rel[:400]
+  # V12.1: a página não pode rolar para o lado no celular (tabelas largas rolam dentro do próprio quadro).
+  wide=pg.evaluate("""()=>{const W=document.documentElement.clientWidth;return [...document.querySelectorAll('#resumoAno *,#historicoBancario *,#meiDasPanel *,#simSuggest *')].filter(e=>{if(e.closest('.table-scroll'))return false;const r=e.getBoundingClientRect();return r.width>0&&(r.right>W+1)}).slice(0,8).map(e=>(e.id||e.className||e.tagName)+':'+Math.round(e.getBoundingClientRect().right))}""")
+  assert not wide,('passa da largura da tela',width,wide)
+  assert pg.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),('página rola para o lado',pg.evaluate('document.documentElement.scrollWidth'))
   vis=pg.evaluate("[...document.querySelectorAll('[hidden]')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.id||e.className||e.tagName)")
   assert not vis,('elementos hidden visíveis',vis)
   assert not errs,errs
