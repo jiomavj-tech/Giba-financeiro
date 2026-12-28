@@ -214,6 +214,11 @@ with sync_playwright() as p:
   # V13.4: tema escuro opcional. Guarda fotos (claro e escuro) para conferência e mede o contraste do texto.
   import os;os.makedirs('/tmp/telas',exist_ok=True)
   pg.evaluate("window.scrollTo(0,0)");pg.screenshot(path=f'/tmp/telas/claro-{width}.png',full_page=True)
+  if width<500:
+   import base64
+   for nm in ('resumoAno','yearChart','yearMixing','meiDasPanel','historicoBancario','centralClassificacao','painelGastos'):
+    y=pg.evaluate(f"(e=>e?Math.max(0,Math.round(e.getBoundingClientRect().top+window.scrollY-20)):-1)(document.getElementById('{nm}'))")
+    if y>=0:print('TELACLARA:'+nm+':'+base64.b64encode(pg.screenshot(type='jpeg',quality=45,full_page=True,clip={'x':0,'y':y,'width':width,'height':800})).decode())
   pg.locator('#themeToggle').click();assert pg.evaluate("document.documentElement.classList.contains('dark')")
   pg.evaluate("window.scrollTo(0,0)");pg.screenshot(path=f'/tmp/telas/escuro-{width}.png',full_page=True)
   CONTRASTE="""()=>{const L=c=>{const m=c.match(/[\\d.]+/g);if(!m)return null;const [r,g,b]=m.slice(0,3).map(v=>{v=v/255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return {l:0.2126*r+0.7152*g+0.0722*b,a:m.length>3?+m[3]:1}};
