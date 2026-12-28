@@ -1,4 +1,8 @@
-GIBA Financeiro PWA — VERSÃO 13.4
+GIBA Financeiro PWA — VERSÃO 13.5
+
+NOVO NA 13.5
+- DAS mensal em duas colunas no celular (antes eram 12 quadros um embaixo do outro).
+- Testes: as janelas (nova conta, pagamento, contas vencidas) também são conferidas no tema escuro.
 
 NOVO NA 13.4
 - Tema escuro opcional: botão "🌙 Tema escuro" no rodapé (e "☀ Tema claro" para voltar). Fica gravado neste aparelho. As cores escuras são geradas a partir das cores do app pelo arquivo tools/gerar-tema-escuro.py; os testes automáticos tiram fotos da tela nos dois temas e medem o contraste do texto.
