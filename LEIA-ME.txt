@@ -1,4 +1,8 @@
-GIBA Financeiro PWA — VERSÃO 12.8
+GIBA Financeiro PWA — VERSÃO 12.9
+
+NOVO NA 12.9
+- Depois de mudar a categoria em lote pela busca, aparece o botão "↶ Desfazer a última mudança em lote", que volta cada saída à categoria que tinha antes. Vale enquanto o app estiver aberto.
+- Limpeza: um arquivo de teste compilado tinha entrado no repositório; foi removido e agora é ignorado.
 
 NOVO NA 12.8
 - "Mistura entre as contas" agora mostra também os clientes que pagaram serviço na conta pessoal (já contados no faturamento MEI), no app e no relatório para o contador.

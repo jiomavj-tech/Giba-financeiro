@@ -129,6 +129,11 @@ with sync_playwright() as p:
   pg.wait_for_function("debitCategory(bankSeed.find(x=>x.txid==='k1'))==='Materiais para serviços'&&debitCategory(bankSeed.find(x=>x.txid==='k2'))==='Materiais para serviços'")
   assert pg.evaluate("prefs.bankDebitOverrides.k3===undefined"),'a outra conta não pode mudar'
   pg.locator('#bankSearch').fill('');expect(pg.locator('#bulkSearch')).to_be_hidden()
+  # V12.9: desfazer a mudança em lote.
+  expect(pg.locator('#bulkUndo')).to_be_visible();pg.locator('#bulkUndo').click();pg.wait_for_function('!idbWriting')
+  assert pg.evaluate("prefs.bankDebitOverrides.k1===undefined&&prefs.bankDebitOverrides.k2===undefined"),pg.evaluate("JSON.stringify([prefs.bankDebitOverrides.k1,prefs.bankDebitOverrides.k2])")
+  expect(pg.locator('#bulkUndo')).to_be_hidden()
+  pg.evaluate("()=>{prefs.bankDebitOverrides.k1='Materiais para serviços';prefs.bankDebitOverrides.k2='Materiais para serviços';save();renderAll()}")
   # V11.7: observação por lançamento (editar, apagar, buscar e importar pela planilha).
   pg.evaluate("()=>{bankSeed.push({txid:'n1',account:'pj',date:'2026-08-01',amount:250,description:'CREDITO PIX - PESSOA FICTICIA N'});renderAll()}")
   pg.locator('[data-banktab="pj"]').click();pg.locator('#bankSearch').fill('pessoa ficticia n')

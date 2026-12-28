@@ -8,3 +8,5 @@
 *.zip
 comprovantes/
 backup*/
+__pycache__/
+*.pyc
