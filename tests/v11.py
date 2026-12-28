@@ -224,8 +224,8 @@ with sync_playwright() as p:
   if width<500:
    import base64
    for nm in ('top','resumoAno','historicoBancario','meiPainel','debts'):
-    pg.evaluate(f"(document.getElementById('{nm}')||document.querySelector('.{nm}')).scrollIntoView()") if nm!='top' else pg.evaluate("window.scrollTo(0,0)")
-    print('TELA:'+nm+':'+base64.b64encode(pg.screenshot(type='jpeg',quality=45)).decode())
+    y=0 if nm=='top' else pg.evaluate(f"(e=>Math.max(0,Math.round(e.getBoundingClientRect().top+window.scrollY-20)))(document.getElementById('{nm}')||document.querySelector('.{nm}'))")
+    print('TELA:'+nm+':'+base64.b64encode(pg.screenshot(type='jpeg',quality=45,full_page=True,clip={'x':0,'y':y,'width':width,'height':800})).decode())
   pg.reload(wait_until='load');pg.wait_for_function('idbLoaded');assert pg.evaluate("document.documentElement.classList.contains('dark')"),'tema escuro some ao reabrir'
   pg.evaluate("$('themeToggle').click()");assert not pg.evaluate("document.documentElement.classList.contains('dark')")
   assert not errs,errs

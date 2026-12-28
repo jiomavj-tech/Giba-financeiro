@@ -48,17 +48,20 @@ def rules(nodes):
                 if d.type!='declaration':continue
                 name=d.lower_name;val=tinycss2.serialize(d.value).strip()
                 if name.startswith('--'):
-                    if name in ('--navy','--ink','--sub'):got.append(f'{name}:{mapval(val,False)}')
-                    elif name in ('--soft','--line'):got.append(f'{name}:{mapval(val,True)}')
+                    if name in ('--ink','--sub'):got.append(f'{name}:{mapval(val,False)}')
+                    elif name in ('--soft','--line','--navy'):got.append(f'{name}:{mapval(val,True)}')
                     continue
                 if not PROPS.match(name):continue
                 if not re.search(r'#[0-9a-f]{3,6}|rgba?\(|\bwhite\b',val,re.I):continue
                 got.append(f"{name}:{mapval(val,name.startswith(('background','border','outline','box-shadow')))}{' !important' if d.important else ''}")
             if got:out.append(pref(sel)+'{'+';'.join(got)+'}')
         elif n.type=='at-rule' and n.lower_at_keyword=='media' and n.content:
+            pre=tinycss2.serialize(n.prelude).strip()
+            if 'print' in pre:continue  # impressão fica sempre clara
             inner=rules(tinycss2.parse_rule_list(n.content,skip_whitespace=True,skip_comments=True))
-            if inner:out.append('@media'+tinycss2.serialize(n.prelude)+'{'+''.join(inner)+'}')
+            if inner:out.append('\x00@media screen and '+pre+'{'+''.join(inner)+'}')
     return out
 out=rules(tinycss2.parse_stylesheet(css,skip_whitespace=True,skip_comments=True))
-dark='html.dark{color-scheme:dark}'+''.join(out)
+top=''.join(x for x in out if not x.startswith('\x00'));med=''.join(x[1:] for x in out if x.startswith('\x00'))
+dark='@media screen{html.dark{color-scheme:dark}'+top+'}'+med
 print(dark)
