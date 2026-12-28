@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 13.12
+GIBA Financeiro PWA — VERSÃO 13.13
+
+NOVO NA 13.13
+- Quadro de novidades mais curto no celular: mostra as 4 principais e o resto em "Mais 7 novidades".
 
 NOVO NA 13.12
 - Recibos numerados em sequência (Nº 0001, 0002...). Gerar de novo o recibo do mesmo lançamento mantém o mesmo número. O contador fica no aparelho e vai no backup.
