@@ -211,6 +211,18 @@ with sync_playwright() as p:
   assert pg.evaluate('document.documentElement.scrollWidth<=document.documentElement.clientWidth+1'),('página rola para o lado',pg.evaluate('document.documentElement.scrollWidth'),culprits,chain)
   vis=pg.evaluate("[...document.querySelectorAll('[hidden]')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.id||e.className||e.tagName)")
   assert not vis,('elementos hidden visíveis',vis)
+  # V13.4: tema escuro opcional. Guarda fotos (claro e escuro) para conferência e mede o contraste do texto.
+  import os;os.makedirs('/tmp/telas',exist_ok=True)
+  pg.evaluate("window.scrollTo(0,0)");pg.screenshot(path=f'/tmp/telas/claro-{width}.png',full_page=True)
+  pg.locator('#themeToggle').click();assert pg.evaluate("document.documentElement.classList.contains('dark')")
+  pg.evaluate("window.scrollTo(0,0)");pg.screenshot(path=f'/tmp/telas/escuro-{width}.png',full_page=True)
+  low=pg.evaluate("""()=>{const L=c=>{const m=c.match(/[\\d.]+/g);if(!m)return null;const [r,g,b]=m.slice(0,3).map(v=>{v=v/255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return {l:0.2126*r+0.7152*g+0.0722*b,a:m.length>3?+m[3]:1}};
+   const bgOf=e=>{while(e){const st=getComputedStyle(e),c=L(st.backgroundColor);if(st.backgroundImage&&st.backgroundImage!=='none')return null;if(c&&c.a>0.5)return c.l;e=e.parentElement}return L('rgb(255,255,255)').l};
+   const out=[];for(const e of document.querySelectorAll('body *')){if(!e.childNodes.length||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;const st=getComputedStyle(e);if(st.visibility==='hidden'||+st.opacity===0)continue;
+    const fg=L(st.color),bg=bgOf(e);if(!fg||bg===null)continue;const hi=Math.max(fg.l,bg),lo=Math.min(fg.l,bg),ratio=(hi+0.05)/(lo+0.05);if(ratio<3)out.push((e.id?'#'+e.id:'')+'.'+String(e.className).slice(0,25)+' '+e.textContent.trim().slice(0,25)+' '+ratio.toFixed(2))}return out}""")
+  print('contraste baixo no escuro:',len(low),low[:25])
+  pg.reload(wait_until='load');pg.wait_for_function('idbLoaded');assert pg.evaluate("document.documentElement.classList.contains('dark')"),'tema escuro some ao reabrir'
+  pg.locator('#themeToggle').click();assert not pg.evaluate("document.documentElement.classList.contains('dark')")
   assert not errs,errs
   ctx.close();print(f'OK {width}px: CSV importado sem duplicar, busca, resumo anual e aviso de devolução.')
  browser.close()

@@ -27,6 +27,12 @@ jobs:
       - run: python tests/mei-anos.py
       - run: python tests/ofx.py
       - run: python tests/v11.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: telas-claro-escuro
+          path: /tmp/telas
+          retention-days: 7
       - name: Reproduzir defeitos da v10.4 em perfil fictício
         run: |
           mkdir -p /tmp/fin-baseline
