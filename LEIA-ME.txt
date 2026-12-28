@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 13.13
+GIBA Financeiro PWA — VERSÃO 13.14
+
+NOVO NA 13.14
+- Rotina do mês também lembra de conferir as receitas do mês passado no painel do MEI (o relatório mensal de receitas vai até o dia 20).
 
 NOVO NA 13.13
 - Quadro de novidades mais curto no celular: mostra as 4 principais e o resto em "Mais 7 novidades".
