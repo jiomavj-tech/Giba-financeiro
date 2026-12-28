@@ -73,6 +73,16 @@ with sync_playwright() as p:
   assert '"faturamento_mei"' in body and '1534,56' in body,body[:300]
   with pg.expect_download() as d:pg.locator('#yearDoc').click()
   assert 'Resumo do ano 2026' in Path(d.value.path()).read_text(encoding='utf-8')
+  # V11.1: pagamentos que se repetem (4+ meses) e alerta de gasto acima da média dos 3 meses anteriores.
+  pg.evaluate("""()=>{for(let m=1;m<=5;m++)bankSeed.push({txid:'r'+m,account:'pj',date:`2026-0${m}-15`,amount:-(m===5?400:100),description:'CARTAO DEBITO - POSTO RECORRENTE'});renderAll()}""")
+  rec=pg.evaluate("recurringPayments('2026').find(o=>o.name==='POSTO RECORRENTE')")
+  assert rec and rec['monthCount']==5 and rec['median']==100 and rec['category']=='Combustível',rec
+  expect(pg.locator('#yearRecurring')).to_contain_text('POSTO RECORRENTE')
+  pg.locator('[data-banktab="pj"]').click();pg.locator('#bankMonth').select_option('2026-05')
+  expect(pg.locator('#expenseAlert')).to_be_visible();expect(pg.locator('#expenseAlert')).to_contain_text('Combustível')
+  assert pg.evaluate("categoryPrevAverages('pj','2026-01')===null")
+  pg.evaluate("()=>{bankSeed.push({txid:'mat1',account:'pj',date:'2026-05-20',amount:-80,description:'CARTAO DEBITO - LOJA FICTICIA'});prefs.bankDebitOverrides.mat1='Materiais para serviços';renderBank()}")
+  expect(pg.locator('#sumMaterials')).not_to_have_text('R$ 0,00')
   assert not errs,errs
   ctx.close();print(f'OK {width}px: CSV importado sem duplicar, busca, resumo anual e aviso de devolução.')
  browser.close()

@@ -1,4 +1,9 @@
-GIBA Financeiro PWA — VERSÃO 11.0
+GIBA Financeiro PWA — VERSÃO 11.1
+
+NOVO NA 11.1
+- Pagamentos que se repetem: no Resumo do ano, lista os favorecidos que aparecem em 4 meses ou mais, com o valor típico por mês (mediana) e o total do ano. Serve para achar custos fixos, assinaturas e parcelas e levar para o simulador da meta.
+- Gasto acima do normal: ao escolher um mês, cada categoria mostra quando ficou 30% (e pelo menos R$ 100) acima ou abaixo da média dos 3 meses anteriores, e um aviso lista as que passaram da média.
+- Correção: o quadro "Materiais e fornecedores" não somava a categoria "Materiais para serviços" (nem ferramentas e materiais de uso interno) e podia mostrar R$ 0,00.
 
 NOVO NA 11.0
 - Busca nas movimentações: digite um nome (ex.: o cliente), um valor (ex.: 4137,85) ou uma categoria. A busca olha todo o período da conta escolhida; os totais do mês não mudam.
