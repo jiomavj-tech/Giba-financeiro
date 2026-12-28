@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 13.1
+GIBA Financeiro PWA — VERSÃO 13.2
+
+NOVO NA 13.2
+- Busca mais leve: enquanto você digita, o app atualiza só a lista de movimentações e não refaz o Resumo do ano (com 29 mil lançamentos de teste, de 446 para 299 ms por busca). O quadro de novidades não volta a aparecer por causa desta versão.
 
 NOVO NA 13.1
 - Recibo: o botão 🧾 ao lado de cada entrada do extrato gera um recibo (.html, pronto para imprimir ou salvar em PDF) com o valor por extenso, quem pagou, a que se refere, a data e os dados de quem recebe. Na primeira vez o app pede nome, CNPJ/CPF, cidade e telefone; esses dados ficam só no aparelho e no backup (nunca no código). Para mudar, use "🧾 Dados do recibo" nas movimentações. O recibo precisa ser assinado e não substitui nota fiscal quando ela for exigida.
