@@ -186,6 +186,15 @@ with sync_playwright() as p:
   m=pg.evaluate("accountMixing('2026').clientsOnPersonal");assert [m['count'],m['total']]==cop,(m,cop)
   if cop[0]:expect(pg.locator('#yearMixing')).to_contain_text('Clientes pagando serviço na conta pessoal')
   pg.evaluate("()=>{bankSeed=bankSeed.filter(x=>x.txid!=='cp1');renderAll()}")
+  # V13.3: vencimentos para a agenda (.ics).
+  pg.evaluate("()=>{data.push({id:'ics-a',name:'BOLETO FICTICIO; teste, agenda',amount:100,date:'2030-01-15',month:'2030-01',account:'pj',status:'pending',confidence:'confirmed',category:'Boleto',note:'linha 1'},{id:'ics-b',name:'JA PAGO',amount:5,date:'2030-01-16',month:'2030-01',account:'pj',status:'paid',confidence:'confirmed',category:'Boleto'});save()}")
+  with pg.expect_download() as d:pg.locator('#icsExport').click()
+  ics=Path(d.value.path()).read_bytes().decode('utf-8')
+  assert ics.count('BEGIN:VEVENT')==pg.evaluate("data.filter(x=>x.status!=='paid'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date||'')&&x.date>=today()).length")
+  un=ics.replace('\r\n ','')
+  assert 'DTSTART;VALUE=DATE:20300115' in un and 'DTEND;VALUE=DATE:20300116' in un and 'BOLETO FICTICIO\\; teste\\, agenda' in un and 'JA PAGO' not in un and 'TRIGGER:-P1D' in un,un[:800]
+  assert all(len(l.encode())<=75 for l in ics.split('\r\n')),'linha longa no .ics'
+  pg.evaluate("()=>{data=data.filter(x=>!x.id.startsWith('ics-'));save();renderAll()}")
   # V12.0: relatório do ano com DAS, mistura entre contas e pagamentos que se repetem.
   with pg.expect_download() as d:pg.locator('#yearDoc').click()
   rel=Path(d.value.path()).read_text(encoding='utf-8')

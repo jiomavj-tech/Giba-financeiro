@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 13.2
+GIBA Financeiro PWA — VERSÃO 13.3
+
+NOVO NA 13.3
+- "↓ Vencimentos para a agenda (.ics)", no fim da tabela de contas: cria um arquivo com as contas em aberto que vencem de hoje em diante, cada uma como evento de dia inteiro com aviso um dia antes. No celular, abra o arquivo e escolha a agenda; no computador, Google Agenda > Configurações > Importar. Nada é enviado pela internet. Se importar de novo depois, o Google pode criar eventos repetidos; apague os antigos antes.
 
 NOVO NA 13.2
 - Busca mais leve: enquanto você digita, o app atualiza só a lista de movimentações e não refaz o Resumo do ano (com 29 mil lançamentos de teste, de 446 para 299 ms por busca). O quadro de novidades não volta a aparecer por causa desta versão.
