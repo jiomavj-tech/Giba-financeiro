@@ -216,10 +216,12 @@ with sync_playwright() as p:
   pg.evaluate("window.scrollTo(0,0)");pg.screenshot(path=f'/tmp/telas/claro-{width}.png',full_page=True)
   pg.locator('#themeToggle').click();assert pg.evaluate("document.documentElement.classList.contains('dark')")
   pg.evaluate("window.scrollTo(0,0)");pg.screenshot(path=f'/tmp/telas/escuro-{width}.png',full_page=True)
-  low=pg.evaluate("""()=>{const L=c=>{const m=c.match(/[\\d.]+/g);if(!m)return null;const [r,g,b]=m.slice(0,3).map(v=>{v=v/255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return {l:0.2126*r+0.7152*g+0.0722*b,a:m.length>3?+m[3]:1}};
+  CONTRASTE="""()=>{const L=c=>{const m=c.match(/[\\d.]+/g);if(!m)return null;const [r,g,b]=m.slice(0,3).map(v=>{v=v/255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4});return {l:0.2126*r+0.7152*g+0.0722*b,a:m.length>3?+m[3]:1}};
    const bgOf=e=>{while(e){const st=getComputedStyle(e),c=L(st.backgroundColor);if(st.backgroundImage&&st.backgroundImage!=='none')return null;if(c&&c.a>0.5)return c.l;e=e.parentElement}return L('rgb(255,255,255)').l};
    const out=[];for(const e of document.querySelectorAll('body *')){if(!e.childNodes.length||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;const st=getComputedStyle(e);if(st.visibility==='hidden'||+st.opacity===0)continue;
-    const fg=L(st.color),bg=bgOf(e);if(!fg||bg===null)continue;const hi=Math.max(fg.l,bg),lo=Math.min(fg.l,bg),ratio=(hi+0.05)/(lo+0.05);if(ratio<3)out.push((e.id?'#'+e.id:'')+'.'+String(e.className).slice(0,25)+' '+e.textContent.trim().slice(0,25)+' '+ratio.toFixed(2))}return out}""")
+    const fg=L(st.color),bg=bgOf(e);if(!fg||bg===null)continue;const hi=Math.max(fg.l,bg),lo=Math.min(fg.l,bg),ratio=(hi+0.05)/(lo+0.05);if(ratio<3)out.push((e.id?'#'+e.id:'')+'.'+String(e.className).slice(0,25)+' '+e.textContent.trim().slice(0,25)+' '+ratio.toFixed(2))}return out}"""
+  low=pg.evaluate(CONTRASTE)
+
   print('contraste baixo no escuro:',len(low),low[:25])
   assert len(low)==0,('texto com pouco contraste no tema escuro',low)
   if width<500:
@@ -227,6 +229,14 @@ with sync_playwright() as p:
    for nm in ('top','resumoAno','historicoBancario','meiPainel','debts'):
     y=0 if nm=='top' else pg.evaluate(f"(e=>Math.max(0,Math.round(e.getBoundingClientRect().top+window.scrollY-20)))(document.getElementById('{nm}')||document.querySelector('.{nm}'))")
     print('TELA:'+nm+':'+base64.b64encode(pg.screenshot(type='jpeg',quality=45,full_page=True,clip={'x':0,'y':y,'width':width,'height':800})).decode())
+  # V13.5: janelas no tema escuro (nova conta, baixa de pagamento, importação).
+  for nome,abrir,fechar in (('nova conta',"openForm(null)","closeForm()"),('pagamento',"openPayForm(data.find(x=>x.status!=='paid').id)","closePayForm()"),('vencidas',"lateDismissed=false;renderOverdueList();$('overdueModal').classList.add('open')","closeLateModal()")):
+   pg.evaluate(abrir);pg.wait_for_timeout(150)
+   lowm=[x for x in pg.evaluate(CONTRASTE)];print('contraste janela',nome,len(lowm),lowm[:10])
+   if width<500:
+    import base64;print('TELA:janela_'+nome.replace(' ','_')+':'+base64.b64encode(pg.screenshot(type='jpeg',quality=45)).decode())
+   pg.evaluate(fechar)
+   assert not lowm,('pouco contraste na janela',nome,lowm)
   pg.reload(wait_until='load');pg.wait_for_function('idbLoaded');assert pg.evaluate("document.documentElement.classList.contains('dark')"),'tema escuro some ao reabrir'
   pg.evaluate("$('themeToggle').click()");assert not pg.evaluate("document.documentElement.classList.contains('dark')")
   assert not errs,errs
