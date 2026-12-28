@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 11.5
+GIBA Financeiro PWA — VERSÃO 11.6
+
+NOVO NA 11.6
+- Correção: botões que deviam ficar escondidos apareciam na tela. "Mostrar mais 35 movimentações" aparecia mesmo sem mais nada para mostrar; "Excluir" aparecia ao criar uma conta nova; "Enviar" do backup aparecia em aparelho que não consegue compartilhar arquivo. Um teste novo confere que nada marcado como escondido aparece.
 
 NOVO NA 11.5
 - Mudar a categoria de várias saídas de uma vez: busque um nome (ex.: o fornecedor) e use "Aplicar a todas" na barra que aparece embaixo. Vale só para as saídas encontradas na conta aberta (empresa ou pessoal), pede confirmação e não mexe nas entradas.
