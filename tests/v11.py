@@ -22,7 +22,7 @@ with sync_playwright() as p:
  browser=p.chromium.launch()
  for width in (360,400):
   ctx=browser.new_context(viewport={'width':width,'height':800})
-  pg=ctx.new_page();errs=[];dialogs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('dialog',lambda d:(dialogs.append(d.message),d.accept()))
+  pg=ctx.new_page();errs=[];dialogs=[];answers=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('dialog',lambda d:(dialogs.append(d.message),d.accept(answers.pop(0)) if d.type=='prompt' and answers else d.accept()))
   pg.goto(url,wait_until='load');pg.wait_for_function('idbLoaded')
   vis=pg.evaluate("[...document.querySelectorAll('[hidden]')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.id||e.className||e.tagName)")
   assert not vis,('elementos hidden visíveis',vis)
@@ -116,6 +116,17 @@ with sync_playwright() as p:
   pg.wait_for_function("debitCategory(bankSeed.find(x=>x.txid==='k1'))==='Materiais para serviços'&&debitCategory(bankSeed.find(x=>x.txid==='k2'))==='Materiais para serviços'")
   assert pg.evaluate("prefs.bankDebitOverrides.k3===undefined"),'a outra conta não pode mudar'
   pg.locator('#bankSearch').fill('');expect(pg.locator('#bulkSearch')).to_be_hidden()
+  # V11.7: observação por lançamento (editar, apagar, buscar e importar pela planilha).
+  pg.evaluate("()=>{bankSeed.push({txid:'n1',account:'pj',date:'2026-08-01',amount:250,description:'CREDITO PIX - PESSOA FICTICIA N'});renderAll()}")
+  pg.locator('[data-banktab="pj"]').click();pg.locator('#bankSearch').fill('pessoa ficticia n')
+  answers.append('  presente de aniversario  ')
+  pg.locator('[data-txnote="n1"]').click()
+  pg.wait_for_function("bankSeed.find(x=>x.txid==='n1').note==='presente de aniversario'")
+  pg.locator('#bankSearch').fill('aniversario');expect(pg.locator('#bankTransactions')).to_contain_text('presente de aniversario')
+  answers.append('');pg.locator('[data-txnote="n1"]').click()
+  pg.wait_for_function("bankSeed.find(x=>x.txid==='n1').note===undefined")
+  pg.locator('#bankSearch').fill('')
+  assert pg.evaluate("parseCsvStatement('Data;Descrição;Valor;Observação\\n01/02/2026;PIX FICTICIO;10,00;nota de teste\\n').rows[0].note")=='nota de teste'
   vis=pg.evaluate("[...document.querySelectorAll('[hidden]')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.id||e.className||e.tagName)")
   assert not vis,('elementos hidden visíveis',vis)
   assert not errs,errs

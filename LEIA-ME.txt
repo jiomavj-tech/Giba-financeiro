@@ -1,4 +1,8 @@
-GIBA Financeiro PWA — VERSÃO 11.6
+GIBA Financeiro PWA — VERSÃO 11.7
+
+NOVO NA 11.7
+- Observação em cada movimentação: toque no 📝 ao lado do nome para escrever (ex.: "presente do irmão", "material da obra X"). Aparece embaixo do nome, entra na busca, no CSV da conta e no backup. Deixar em branco apaga.
+- Planilha CSV com coluna Observação (ou Nota) traz o texto junto. Ao reconhecer um lançamento que já estava no app, a observação só entra se ele ainda não tiver uma.
 
 NOVO NA 11.6
 - Correção: botões que deviam ficar escondidos apareciam na tela. "Mostrar mais 35 movimentações" aparecia mesmo sem mais nada para mostrar; "Excluir" aparecia ao criar uma conta nova; "Enviar" do backup aparecia em aparelho que não consegue compartilhar arquivo. Um teste novo confere que nada marcado como escondido aparece.
