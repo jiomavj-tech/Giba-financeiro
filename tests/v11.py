@@ -80,7 +80,7 @@ with sync_playwright() as p:
   assert abs(S['consPJ']-132.8)<0.001 and abs(S['consPF']-45.9)<0.001,S
   own=pg.evaluate("(()=>{let o=0,i=0;for(const x of bankSeed){if(x.account!=='pj'||!x.date.startsWith('2026'))continue;if(x.amount<0&&debitCategory(x)==='Transferência interna')o+=-x.amount;if(x.amount>0&&OWN_IN_LABELS.has(incomeTypeLabel(x)))i+=x.amount}return [Math.round(o*100)/100,Math.round(i*100)/100]})()")
   assert [S['own']['out'],S['own']['in']]==own,(S['own'],own)
-  assert pg.locator('#yearChart .yc-row').count()==12
+  assert pg.locator('#yearChart .yc-row').count()==pg.evaluate("Object.keys(yearSummary($('yearPick').value).months).filter(m=>m<=today().slice(0,7)).length")
   expect(pg.locator('#yearKpis')).to_contain_text('Retiradas da empresa para você');expect(pg.locator('#yearKpis')).to_contain_text('Aportes seus na empresa')
   expect(pg.locator('#yearExpense')).to_contain_text('Movimentação financeira')
   with pg.expect_download() as d:pg.locator('#yearCsv').click()

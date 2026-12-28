@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 13.8
+GIBA Financeiro PWA — VERSÃO 13.9
+
+NOVO NA 13.9
+- O gráfico mês a mês do Resumo do ano não mostra os meses que ainda não chegaram (a tabela embaixo continua com os 12).
 
 NOVO NA 13.8
 - DAS mensal: quando não há extrato importado que cubra o mês até o vencimento (dia 20 do mês seguinte), o mês aparece como "Sem extrato desse período" e não entra na conta dos meses sem DAS. Antes, com o app vazio, todos os meses apareciam como "Não achei nos extratos".
