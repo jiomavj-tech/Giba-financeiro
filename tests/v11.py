@@ -221,6 +221,7 @@ with sync_playwright() as p:
    const out=[];for(const e of document.querySelectorAll('body *')){if(!e.childNodes.length||![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()))continue;const r=e.getBoundingClientRect();if(!r.width||!r.height)continue;const st=getComputedStyle(e);if(st.visibility==='hidden'||+st.opacity===0)continue;
     const fg=L(st.color),bg=bgOf(e);if(!fg||bg===null)continue;const hi=Math.max(fg.l,bg),lo=Math.min(fg.l,bg),ratio=(hi+0.05)/(lo+0.05);if(ratio<3)out.push((e.id?'#'+e.id:'')+'.'+String(e.className).slice(0,25)+' '+e.textContent.trim().slice(0,25)+' '+ratio.toFixed(2))}return out}""")
   print('contraste baixo no escuro:',len(low),low[:25])
+  assert len(low)==0,('texto com pouco contraste no tema escuro',low)
   if width<500:
    import base64
    for nm in ('top','resumoAno','historicoBancario','meiPainel','debts'):
