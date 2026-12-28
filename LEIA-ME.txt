@@ -1,4 +1,8 @@
-GIBA Financeiro PWA — VERSÃO 13.7
+GIBA Financeiro PWA — VERSÃO 13.8
+
+NOVO NA 13.8
+- DAS mensal: quando não há extrato importado que cubra o mês até o vencimento (dia 20 do mês seguinte), o mês aparece como "Sem extrato desse período" e não entra na conta dos meses sem DAS. Antes, com o app vazio, todos os meses apareciam como "Não achei nos extratos".
+- O aviso de app sem dados agora fala do botão certo ("↑ Restaurar backup JSON") e de um exemplo de arquivo.
 
 NOVO NA 13.7
 - O botão de tema no rodapé agora tem três opções, trocando a cada toque: "Tema: claro", "Tema: escuro" e "Tema: automático" (segue o modo claro/escuro do celular e muda sozinho quando o celular muda).
