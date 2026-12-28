@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 13.0
+GIBA Financeiro PWA — VERSÃO 13.1
+
+NOVO NA 13.1
+- Recibo: o botão 🧾 ao lado de cada entrada do extrato gera um recibo (.html, pronto para imprimir ou salvar em PDF) com o valor por extenso, quem pagou, a que se refere, a data e os dados de quem recebe. Na primeira vez o app pede nome, CNPJ/CPF, cidade e telefone; esses dados ficam só no aparelho e no backup (nunca no código). Para mudar, use "🧾 Dados do recibo" nas movimentações. O recibo precisa ser assinado e não substitui nota fiscal quando ela for exigida.
 
 NOVO NA 13.0
 - Relatórios (.html) para o contador ficam melhores no celular (tabelas largas rolam dentro do quadro, letra menor) e na impressão / PDF (linhas não se partem entre páginas, títulos não ficam sozinhos no fim da página, números alinhados).
