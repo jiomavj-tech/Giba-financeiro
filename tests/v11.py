@@ -83,6 +83,13 @@ with sync_playwright() as p:
   assert pg.evaluate("categoryPrevAverages('pj','2026-01')===null")
   pg.evaluate("()=>{bankSeed.push({txid:'mat1',account:'pj',date:'2026-05-20',amount:-80,description:'CARTAO DEBITO - LOJA FICTICIA'});prefs.bankDebitOverrides.mat1='Materiais para serviços';renderBank()}")
   expect(pg.locator('#sumMaterials')).not_to_have_text('R$ 0,00')
+  # V11.2: mistura entre contas.
+  pg.evaluate("""()=>{bankSeed.push({txid:'mx1',account:'pj',date:'2026-06-01',amount:-200,description:'CARTAO DEBITO - FORNECEDOR FICTICIO'},{txid:'mx2',account:'pf',date:'2026-06-02',amount:-150,description:'CARTAO DEBITO - FORNECEDOR FICTICIO'},{txid:'mx3',account:'pj',date:'2026-06-03',amount:-60,description:'CARTAO DEBITO - SUPERMERCADO FICTICIO'});
+   prefs.bankDebitOverrides.mx1='Materiais para serviços';prefs.bankDebitOverrides.mx2='Compras diversas';prefs.bankDebitOverrides.mx3='Mercados e supermercados';renderAll()}""")
+  mix=pg.evaluate("accountMixing('2026')")
+  assert any(o['name']=='FORNECEDOR FICTICIO' and o['total']==150 for o in mix['supplierOnPersonal']),mix
+  assert any(o['cat']=='Mercados e supermercados' and o['total']==60 for o in mix['personalOnPJ']),mix
+  expect(pg.locator('#yearMixing')).to_contain_text('FORNECEDOR FICTICIO')
   assert not errs,errs
   ctx.close();print(f'OK {width}px: CSV importado sem duplicar, busca, resumo anual e aviso de devolução.')
  browser.close()

@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 11.1
+GIBA Financeiro PWA — VERSÃO 11.2
+
+NOVO NA 11.2
+- Mistura entre as contas, no Resumo do ano: mostra fornecedores e ajudantes da empresa pagos pela conta pessoal (o mesmo favorecido que na conta da empresa é material, ferramenta ou mão de obra) e gastos com cara de pessoais pagos pela conta da empresa (mercado, cuidados pessoais, farmácia e transferências pessoais). Restaurante e combustível ficam de fora porque podem ser do trabalho. É só um aviso para conferir: nada é reclassificado sozinho.
 
 NOVO NA 11.1
 - Pagamentos que se repetem: no Resumo do ano, lista os favorecidos que aparecem em 4 meses ou mais, com o valor típico por mês (mediana) e o total do ano. Serve para achar custos fixos, assinaturas e parcelas e levar para o simulador da meta.
