@@ -106,6 +106,14 @@ with sync_playwright() as p:
   pg.locator('[data-das-paid="2026-03"]').check()
   pg.wait_for_function("meiNormalize().dasPaid['2026-03']===true")
   expect(pg.locator('#meiDasStatus')).to_contain_text('86,05')
+  # V11.5: mudar a categoria de todas as saídas encontradas pela busca, só na conta aberta e com confirmação.
+  pg.evaluate("""()=>{bankSeed.push({txid:'k1',account:'pf',date:'2026-07-01',amount:-10,description:'PG.P/INTERNET - LOJA FICTICIA K'},{txid:'k2',account:'pf',date:'2026-07-02',amount:-20,description:'CARTAO DEBITO - LOJA FICTICIA K'},{txid:'k3',account:'pj',date:'2026-07-03',amount:-30,description:'CARTAO DEBITO - LOJA FICTICIA K'});renderAll()}""")
+  pg.locator('[data-banktab="pf"]').click();pg.locator('#bankSearch').fill('loja ficticia k')
+  expect(pg.locator('#bulkSearch')).to_be_visible();expect(pg.locator('#bulkSearchText')).to_contain_text('2 saída(s)')
+  pg.locator('#bulkSearchCat').select_option('Materiais para serviços');pg.locator('#bulkSearchApply').click()
+  pg.wait_for_function("debitCategory(bankSeed.find(x=>x.txid==='k1'))==='Materiais para serviços'&&debitCategory(bankSeed.find(x=>x.txid==='k2'))==='Materiais para serviços'")
+  assert pg.evaluate("prefs.bankDebitOverrides.k3===undefined"),'a outra conta não pode mudar'
+  pg.locator('#bankSearch').fill('');expect(pg.locator('#bulkSearch')).to_be_hidden()
   assert not errs,errs
   ctx.close();print(f'OK {width}px: CSV importado sem duplicar, busca, resumo anual e aviso de devolução.')
  browser.close()

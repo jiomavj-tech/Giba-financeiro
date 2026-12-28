@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 11.4
+GIBA Financeiro PWA — VERSÃO 11.5
+
+NOVO NA 11.5
+- Mudar a categoria de várias saídas de uma vez: busque um nome (ex.: o fornecedor) e use "Aplicar a todas" na barra que aparece embaixo. Vale só para as saídas encontradas na conta aberta (empresa ou pessoal), pede confirmação e não mexe nas entradas.
 
 NOVO NA 11.4
 - DAS mensal no painel do MEI: para cada mês já vencido (o DAS vence no dia 20 do mês seguinte), mostra se o pagamento aparece nos extratos, se foi depois do dia 20, ou se não foi achado. Se pagou por outro banco, cartão ou lotérica, marque "pago por fora". Só contam nomes típicos de guia (Simples Nacional, PGMEI, DAS MEI, tributos, Receita Federal, DARF); "DAS" solto em nome de loja não conta.
