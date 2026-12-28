@@ -1,4 +1,7 @@
-GIBA Financeiro PWA — VERSÃO 12.1
+GIBA Financeiro PWA — VERSÃO 12.2
+
+NOVO NA 12.2
+- Quadro "Novidades desta versão" no topo, uma vez por versão, com atalhos para a busca, o Resumo do ano e o DAS. Some ao tocar em "Entendi".
 
 NOVO NA 12.1
 - Correção no celular: a tabela de receitas do painel do MEI esticava a página para o lado (em tela de 360 px a página ficava com 551 px). Agora a tabela rola dentro do próprio quadro. As tabelas do Resumo do ano também ficam como tabela de verdade no celular (com os títulos Empresa / Pessoal / Total), rolando de lado dentro do quadro; antes viravam cartões sem título e esticavam a página. Um teste novo confere que nenhuma parte passa da largura da tela.

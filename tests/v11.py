@@ -24,6 +24,8 @@ with sync_playwright() as p:
   ctx=browser.new_context(viewport={'width':width,'height':800})
   pg=ctx.new_page();errs=[];dialogs=[];answers=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('dialog',lambda d:(dialogs.append(d.message),d.accept(answers.pop(0)) if d.type=='prompt' and answers else d.accept()))
   pg.goto(url,wait_until='load');pg.wait_for_function('idbLoaded')
+  expect(pg.locator('#whatsNew')).to_be_visible();pg.locator('#whatsNewOk').click();expect(pg.locator('#whatsNew')).to_be_hidden()
+  assert pg.evaluate("prefs.seenVersion===APP_VERSION")
   vis=pg.evaluate("[...document.querySelectorAll('[hidden]')].filter(e=>getComputedStyle(e).display!=='none').map(e=>e.id||e.className||e.tagName)")
   assert not vis,('elementos hidden visíveis',vis)
   def csv(name,content,acc=None):
